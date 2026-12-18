@@ -1563,3 +1563,32 @@ async function boot() {
 }
 
 boot();
+
+
+/* Mobile landscape media: identify real image/video dimensions, including carousel slides. */
+function initMobileLandscapeMedia() {
+  const grids = ['work-grid', 'activity-grid'];
+  const mark = (media) => {
+    if (!media || !media.matches('img.media-fg, video.media-fg')) return;
+    const slide = media.closest('.carousel-slide');
+    if (!slide || !grids.some(id => slide.closest('#' + id))) return;
+    const w = media.tagName === 'VIDEO' ? media.videoWidth : media.naturalWidth;
+    const h = media.tagName === 'VIDEO' ? media.videoHeight : media.naturalHeight;
+    if (!w || !h) return;
+    slide.classList.toggle('mobile-landscape-media', w > h);
+    slide.classList.toggle('mobile-portrait-media', w <= h);
+  };
+  document.addEventListener('load', e => mark(e.target), true);
+  document.addEventListener('loadedmetadata', e => mark(e.target), true);
+  const refresh = () => document.querySelectorAll('#work-grid .media-fg, #activity-grid .media-fg').forEach(mark);
+  refresh();
+  const observer = new MutationObserver(refresh);
+  grids.forEach(id => {
+    const grid = document.getElementById(id);
+    if (grid) observer.observe(grid, {childList: true, subtree: true});
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initMobileLandscapeMedia();
+});

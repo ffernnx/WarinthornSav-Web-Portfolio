@@ -4361,3 +4361,43 @@ body.certificate-modal-open {
     visibility: hidden !important;
   }
 }
+
+
+/* MOBILE LANDSCAPE MEDIA: no dark blurred letterbox; equal card media sizing. */
+@media screen and (max-width: 699px) {
+  #work-grid .project-visual,
+  #activity-grid .project-visual {
+    aspect-ratio: 16 / 9 !important;
+    height: auto !important;
+    background: #fff !important;
+    overflow: hidden !important;
+  }
+  #work-grid .project-visual .visual-media,
+  #activity-grid .project-visual .visual-media,
+  #work-grid .project-visual .carousel-container,
+  #activity-grid .project-visual .carousel-container,
+  #work-grid .project-visual .carousel-track,
+  #activity-grid .project-visual .carousel-track,
+  #work-grid .project-visual .carousel-slide,
+  #activity-grid .project-visual .carousel-slide {
+    height: 100% !important;
+    width: 100% !important;
+    min-height: 0 !important;
+  }
+  #work-grid .carousel-slide.mobile-landscape-media,
+  #activity-grid .carousel-slide.mobile-landscape-media {
+    background: #fff !important;
+  }
+  #work-grid .carousel-slide.mobile-landscape-media > .media-bg,
+  #activity-grid .carousel-slide.mobile-landscape-media > .media-bg {
+    display: none !important;
+  }
+  #work-grid .carousel-slide.mobile-landscape-media > .media-fg,
+  #activity-grid .carousel-slide.mobile-landscape-media > .media-fg {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+  }
+  /* Portrait photos and videos keep the existing contain/blurred-background treatment. */
+}
