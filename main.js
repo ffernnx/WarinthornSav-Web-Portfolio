@@ -266,13 +266,14 @@ function heroMarkup(data) {
           <div class="polaroid-3d" id="polaroid-3d">
             <div class="portrait-frame">
               <img src="${escapeAttr(p.photo || "assets/images/profile.jpg")}" alt="Portrait of ${escapeAttr(p.name)}" id="profile-photo" loading="eager" />
+              <span class="polaroid-name">Fern <span>♡</span></span>
             </div>
             <div class="polaroid-tape" aria-hidden="true"></div>
             <span class="deco-star" aria-hidden="true">★</span>
             <div class="deco-flower" aria-hidden="true">
               <i class="petal"></i><i class="petal"></i><i class="petal"></i>
               <i class="petal"></i><i class="petal"></i><i class="petal"></i>
-              <span class="flower-face">☺</span>
+              <span class="flower-face"></span>
             </div>
             <svg class="deco-spring" viewBox="0 0 150 110" aria-hidden="true"><path d="M12 90 C-1 52 34 30 45 67 S79 102 72 57 S112 15 111 58 S146 88 137 22" fill="none" stroke="#ff7547" stroke-width="17" stroke-linecap="round" /></svg>
             <svg class="deco-arrow" viewBox="0 0 130 80" aria-hidden="true"><path d="M5 47 Q30 75 55 44 Q74 14 51 19 Q29 24 64 44 Q87 54 116 9 M95 12 L116 9 L112 31" fill="none" stroke="#252521" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
@@ -984,18 +985,43 @@ function initProfilePhoto() {
 
 function initPolaroidTilt() {
   const card = document.getElementById("polaroid-3d");
-  if (!card || !window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  card.addEventListener("pointerenter", () => { card.style.animation = "none"; });
-  card.addEventListener("pointermove", (e) => {
-    const r = card.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - .5;
-    const y = (e.clientY - r.top) / r.height - .5;
-    card.style.transform = `rotateX(${-y * 12}deg) rotateY(${x * 12}deg) rotateZ(-3deg) scale(1.025)`;
+  const area = card?.closest(".hero-portrait");
+  if (!card || !area) return;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!finePointer.matches || reduced.matches) return;
+
+  let frame = 0;
+  let active = false;
+  const reset = () => {
+    active = false;
+    cancelAnimationFrame(frame);
+    card.style.transition = "transform 550ms cubic-bezier(.2,.7,.2,1)";
+    card.style.transform = "rotate(-3deg)";
+    // Resume the floating animation only after the card has settled.
+    window.setTimeout(() => {
+      if (!active && card.isConnected) {
+        card.style.transform = "";
+        card.style.animation = "";
+      }
+    }, 560);
+  };
+  area.addEventListener("pointerenter", () => {
+    active = true;
+    card.style.animation = "none";
+    card.style.transition = "transform 140ms ease-out";
   });
-  card.addEventListener("pointerleave", () => {
-    card.style.transform = "";
-    card.style.animation = "";
+  area.addEventListener("pointermove", (event) => {
+    if (!active) return;
+    const bounds = area.getBoundingClientRect();
+    const x = Math.max(-1, Math.min(1, (event.clientX - (bounds.left + bounds.width / 2)) / (bounds.width / 2)));
+    const y = Math.max(-1, Math.min(1, (event.clientY - (bounds.top + bounds.height / 2)) / (bounds.height / 2)));
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      card.style.transform = `rotateX(${-y * 10}deg) rotateY(${x * 10}deg) rotateZ(-3deg) scale(1.025)`;
+    });
   });
+  area.addEventListener("pointerleave", reset);
 }
 
 function setFooterYear() {
