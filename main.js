@@ -266,7 +266,6 @@ function heroMarkup(data) {
           <div class="polaroid-3d" id="polaroid-3d">
             <div class="portrait-frame">
               <img src="${escapeAttr(p.photo || "assets/images/profile.jpg")}" alt="Portrait of ${escapeAttr(p.name)}" id="profile-photo" loading="eager" />
-              <span class="polaroid-name">Fern <span>♡</span></span>
             </div>
             <div class="polaroid-tape" aria-hidden="true"></div>
             <span class="deco-star" aria-hidden="true">★</span>
