@@ -4401,3 +4401,91 @@ body.certificate-modal-open {
   }
   /* Portrait photos and videos keep the existing contain/blurred-background treatment. */
 }
+
+/* ================================================
+   DESKTOP + TABLET GLOBAL SCALE (MOBILE UNCHANGED)
+   700px and up: scale ALL UI, including fixed nav,
+   typography, media, decorations and cards.
+   Adjust 0.90 to 0.92 / 0.95 if desired.
+   ================================================ */
+@media screen and (min-width: 700px) {
+  body {
+    zoom: 0.85;
+  }
+}
+
+/* Hero CTA diagonal arrows (Resume / Contact) */
+.hero-ctas .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.hero-ctas .hero-btn-arrow {
+  display: inline-block;
+  font-family: Arial, sans-serif;
+  font-size: 1.15em;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+@media (hover: hover) {
+  .hero-ctas .btn:hover .hero-btn-arrow { transform: translate(2px, -2px); }
+}
+@media (max-width: 699px) {
+  .hero-ctas .btn { gap: 6px; }
+  .hero-ctas .hero-btn-arrow { font-size: 1.05em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-ctas .hero-btn-arrow { transition: none; }
+}
+
+/* Contact footer buttons: same arrow treatment as hero CTAs */
+.social-pills .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.social-pills .contact-btn-arrow {
+  display: inline-block;
+  font-family: Arial, sans-serif;
+  font-size: 1.15em;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+@media (hover: hover) {
+  .social-pills .btn:hover .contact-btn-arrow { transform: translate(2px, -2px); }
+}
+@media (max-width: 699px) {
+  .social-pills .btn { gap: 6px; }
+  .social-pills .contact-btn-arrow { font-size: 1.05em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .social-pills .contact-btn-arrow { transition: none; }
+}
+
+/* HERO NAVBAR CLEARANCE: desktop, tablet, and mobile */
+@media screen and (min-width: 700px) {
+  #hero { padding-top: 110px !important; scroll-margin-top: 90px; }
+}
+@media screen and (max-width: 699px) {
+  #hero { padding-top: 100px !important; scroll-margin-top: 80px; }
+}
+
+/* EXTRA HERO SPACING BELOW NAVBAR */
+@media screen and (min-width: 700px) {
+  #hero {
+    padding-top: 150px !important;
+    scroll-margin-top: 110px;
+    box-sizing: border-box;
+  }
+}
+@media screen and (max-width: 699px) {
+  #hero {
+    padding-top: 100px !important;
+    scroll-margin-top: 90px;
+    box-sizing: border-box;
+  }
+}

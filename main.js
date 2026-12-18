@@ -257,8 +257,8 @@ function heroMarkup(data) {
         <ul class="hero-roles">${p.roles.map((r) => `<li>${r}</li>`).join("")}</ul>
         <p class="hero-tagline">${p.tagline}</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="${escapeAttr(p.resumeUrl || "#")}" target="_blank" rel="noopener noreferrer">Resume</a>
-          <a class="btn btn-ghost" href="#contact">Contact</a>
+          <a class="btn btn-primary" href="${escapeAttr(p.resumeUrl || "#")}" target="_blank" rel="noopener noreferrer">Resume <span class="hero-btn-arrow" aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="#contact">Contact <span class="hero-btn-arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div class="hero-portrait">
@@ -592,7 +592,7 @@ function contactMarkup(data) {
           ${(c.socials || [])
       .map(
         (s) =>
-          `<a href="${escapeAttr(s.href)}" class="btn btn-ghost">${s.label}</a>`
+          `<a href="${escapeAttr(s.href)}" class="btn btn-ghost">${s.label}<span class="contact-btn-arrow" aria-hidden="true">↗</span></a>`
       )
       .join("")}
         </div>
