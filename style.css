@@ -4172,3 +4172,88 @@ body.certificate-modal-open {
     line-height: 1.55;
   }
 }
+
+/* MOBILE CARD SWIPE FIX: flex prevents grid tracks from shrinking to strips. */
+@media screen and (max-width: 699px) {
+  #work-grid, #art-grid, #skills-grid, #activity-grid, #cert-list,
+  .work-grid, .art-grid, .skills-grid, .activity-board, .cert-list {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 16px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory !important;
+    scroll-padding-inline: 2px;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 10px 2px 24px !important;
+    box-sizing: border-box !important;
+  }
+  #work-grid > *, #art-grid > *, #skills-grid > *,
+  #activity-grid > *, #cert-list > *,
+  .work-grid > *, .art-grid > *, .skills-grid > *,
+  .activity-board > *, .cert-list > * {
+    flex: 0 0 calc(100% - 18px) !important;
+    width: calc(100% - 18px) !important;
+    min-width: calc(100% - 18px) !important;
+    max-width: calc(100% - 18px) !important;
+    box-sizing: border-box !important;
+    scroll-snap-align: start;
+    height: auto !important;
+    overflow-wrap: anywhere;
+  }
+  #work-grid .project-card, #art-grid .project-card,
+  #activity-grid .project-card {
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+  #work-grid .project-visual, #art-grid .project-visual,
+  #activity-grid .project-visual {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    aspect-ratio: 4 / 3 !important;
+    min-width: 0 !important;
+  }
+  #work-grid .project-body, #art-grid .project-body,
+  #activity-grid .project-body {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+  }
+  #work-grid .project-body *, #art-grid .project-body *,
+  #activity-grid .project-body * {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* MOBILE CARD SIZE AND FLOWER POSITION - 2026-12-18 */
+@media screen and (max-width: 699px) {
+  .work-grid, .art-grid, .skills-grid, .activity-board, .cert-list {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 16px !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .work-grid > *, .art-grid > *, .skills-grid > *,
+  .activity-board > *, .cert-list > * {
+    box-sizing: border-box !important;
+    flex: 0 0 82% !important;
+    width: 82% !important;
+    min-width: 0 !important;
+    max-width: 82% !important;
+    scroll-snap-align: start;
+  }
+  #hero .polaroid-3d .deco-flower { left: -77px !important; }
+}
