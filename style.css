@@ -4489,3 +4489,12 @@ body.certificate-modal-open {
     box-sizing: border-box;
   }
 }
+
+/* MOBILE ONLY: Hide arrow icons on Resume, Contact and LinkedIn buttons */
+@media screen and (max-width: 699px) {
+  .hero-ctas .hero-btn-arrow,
+  .social-pills .contact-btn-arrow,
+  .btn .btn-arrow {
+    display: none !important;
+  }
+}
