@@ -4352,3 +4352,12 @@ body.certificate-modal-open {
 @media (min-width: 700px) {
   .mobile-card-scrollbar { display: none !important; }
 }
+
+/* MOBILE FILTER FIX: hidden project cards must not be restored by swipe flex rules. */
+@media screen and (max-width: 699px) {
+  #work-grid > .project-card.is-hidden,
+  #work-grid > .project-card[hidden] {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}

@@ -948,7 +948,15 @@ function applyWorkFilter(filter) {
     const cats = (card.dataset.categories || "").split("|").filter(Boolean);
     const match = filter === "All" || cats.includes(filter);
     card.classList.toggle("is-hidden", !match);
+    card.hidden = !match;
   });
+  // A new category starts from the first visible project, including on mobile.
+  const grid = document.getElementById("work-grid");
+  if (grid) {
+    grid.scrollLeft = 0;
+    grid.dispatchEvent(new Event("scroll"));
+    requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
+  }
 }
 
 function initProfilePhoto() {
