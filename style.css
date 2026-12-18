@@ -4307,3 +4307,48 @@ body.certificate-modal-open {
     }
   }
 }
+
+/* MOBILE VISIBLE DRAGGABLE SCROLL TRACK — only under card rows */
+@media (max-width: 699px) {
+  #work-grid, #art-grid, #skills-grid, #activity-grid, #cert-list {
+    padding-bottom: 12px !important;
+    scrollbar-width: none !important;
+  }
+  .mobile-card-scrollbar {
+    display: block;
+    position: relative;
+    height: 22px;
+    margin: 5px 8px 22px;
+    padding: 7px 0;
+    box-sizing: border-box;
+    cursor: pointer;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mobile-card-scrollbar::before {
+    content: '';
+    position: absolute;
+    inset: 8px 0;
+    border-radius: 999px;
+    background: #dedbd4;
+    border: 1px solid rgba(20,20,20,.18);
+  }
+  .mobile-card-scrollbar-thumb {
+    position: absolute;
+    top: 5px;
+    left: 0;
+    height: 12px;
+    border-radius: 999px;
+    background: #6d6a63;
+    border: 1px solid #3d3b36;
+    box-shadow: 0 1px 3px rgba(0,0,0,.18);
+    transition: background-color .15s ease;
+  }
+  .mobile-card-scrollbar:active .mobile-card-scrollbar-thumb {
+    background: #262521;
+  }
+  .mobile-card-scrollbar[hidden] { display: none !important; }
+}
+@media (min-width: 700px) {
+  .mobile-card-scrollbar { display: none !important; }
+}

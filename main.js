@@ -1403,6 +1403,89 @@ function initZoom() {
   });
 }
 
+
+/* Visible mobile-only scroll tracks for each horizontal card category. */
+function initMobileCardScrollbars() {
+  const ids = ["work-grid", "art-grid", "skills-grid", "activity-grid", "cert-list"];
+  ids.forEach((id) => {
+    const scroller = document.getElementById(id);
+    if (!scroller || scroller.nextElementSibling?.classList.contains("mobile-card-scrollbar")) return;
+
+    const track = document.createElement("div");
+    track.className = "mobile-card-scrollbar";
+    track.setAttribute("role", "scrollbar");
+    track.setAttribute("aria-label", "Scroll cards horizontally");
+    track.setAttribute("aria-controls", id);
+    track.setAttribute("aria-orientation", "horizontal");
+    track.tabIndex = 0;
+    const thumb = document.createElement("div");
+    thumb.className = "mobile-card-scrollbar-thumb";
+    track.appendChild(thumb);
+    scroller.insertAdjacentElement("afterend", track);
+
+    const update = () => {
+      const max = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+      const available = track.clientWidth;
+      const thumbWidth = max > 1 ? Math.max(36, available * scroller.clientWidth / scroller.scrollWidth) : available;
+      const travel = Math.max(0, available - thumbWidth);
+      thumb.style.width = `${thumbWidth}px`;
+      thumb.style.transform = `translateX(${max ? scroller.scrollLeft / max * travel : 0}px)`;
+      track.hidden = window.innerWidth >= 700 || max <= 1;
+      track.setAttribute("aria-valuenow", String(Math.round(max ? scroller.scrollLeft / max * 100 : 0)));
+      track.setAttribute("aria-valuemin", "0");
+      track.setAttribute("aria-valuemax", "100");
+    };
+
+    let pointerId = null;
+    let startX = 0;
+    let startScroll = 0;
+    track.addEventListener("pointerdown", (event) => {
+      if (track.hidden) return;
+      event.preventDefault();
+      pointerId = event.pointerId;
+      track.setPointerCapture(pointerId);
+      const rect = track.getBoundingClientRect();
+      const thumbRect = thumb.getBoundingClientRect();
+      const max = scroller.scrollWidth - scroller.clientWidth;
+      const travel = Math.max(1, rect.width - thumbRect.width);
+      if (event.target !== thumb) {
+        const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left - thumbRect.width / 2) / travel));
+        scroller.scrollLeft = ratio * max;
+      }
+      startX = event.clientX;
+      startScroll = scroller.scrollLeft;
+    });
+    track.addEventListener("pointermove", (event) => {
+      if (pointerId !== event.pointerId) return;
+      const max = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+      const travel = Math.max(1, track.clientWidth - thumb.getBoundingClientRect().width);
+      scroller.scrollLeft = Math.max(0, Math.min(max, startScroll + (event.clientX - startX) * max / travel));
+    });
+    const release = (event) => {
+      if (pointerId !== event.pointerId) return;
+      pointerId = null;
+      if (track.hasPointerCapture(event.pointerId)) track.releasePointerCapture(event.pointerId);
+    };
+    track.addEventListener("pointerup", release);
+    track.addEventListener("pointercancel", release);
+    track.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      scroller.scrollBy({left: (event.key === "ArrowRight" ? 1 : -1) * scroller.clientWidth * .65, behavior: "smooth"});
+    });
+    scroller.addEventListener("scroll", update, {passive: true});
+    window.addEventListener("resize", update, {passive: true});
+    if ("ResizeObserver" in window) {
+      const observer = new ResizeObserver(update);
+      observer.observe(scroller);
+    }
+    if ("MutationObserver" in window) {
+      new MutationObserver(update).observe(scroller, {childList: true, subtree: false, attributes: true, attributeFilter: ["style", "class"]});
+    }
+    requestAnimationFrame(update);
+  });
+}
+
 /* =========================================================================
    8. App bootstrap
    ========================================================================= */
@@ -1445,6 +1528,7 @@ function renderApp(app, data) {
   initLightbox();
   initScrollTop();
   initCarousels();
+  initMobileCardScrollbars();
 }
 
 async function boot() {
