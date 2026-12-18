@@ -4257,3 +4257,53 @@ body.certificate-modal-open {
   }
   #hero .polaroid-3d .deco-flower { left: -77px !important; }
 }
+
+/* MOBILE SWIPE REFINEMENT: smaller cards, native finger scrolling */
+@media (max-width: 699px) {
+  #work-grid, #art-grid, #skills-grid, #activity-grid, #cert-list,
+  .work-grid, .art-grid, .skills-grid, .activity-board, .cert-list {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    touch-action: pan-x pan-y !important;
+    scroll-behavior: auto !important;
+    scroll-snap-type: x proximity !important;
+    scroll-padding-inline: 8px !important;
+    overscroll-behavior-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 10px 8px 20px !important;
+    scrollbar-width: none;
+  }
+  #work-grid::-webkit-scrollbar, #art-grid::-webkit-scrollbar,
+  #skills-grid::-webkit-scrollbar, #activity-grid::-webkit-scrollbar,
+  #cert-list::-webkit-scrollbar, .work-grid::-webkit-scrollbar,
+  .art-grid::-webkit-scrollbar, .skills-grid::-webkit-scrollbar,
+  .activity-board::-webkit-scrollbar, .cert-list::-webkit-scrollbar {
+    display: none;
+  }
+  #work-grid > *, #art-grid > *, #skills-grid > *,
+  #activity-grid > *, #cert-list > *, .work-grid > *,
+  .art-grid > *, .skills-grid > *, .activity-board > *, .cert-list > * {
+    flex: 0 0 74% !important;
+    width: 74% !important;
+    min-width: 0 !important;
+    max-width: 74% !important;
+    box-sizing: border-box !important;
+    scroll-snap-align: start !important;
+    scroll-snap-stop: normal !important;
+    touch-action: pan-x pan-y !important;
+    height: auto !important;
+  }
+  /* Disable hover lifting during touch gestures. */
+  @media (hover: none), (pointer: coarse) {
+    #work-grid .project-card:hover, #art-grid .project-card:hover,
+    #activity-grid .project-card:hover, .project-card:hover {
+      transform: none !important;
+      box-shadow: 4px 5px 0 rgba(0,0,0,.12) !important;
+    }
+  }
+}
