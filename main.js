@@ -276,8 +276,6 @@ function heroMarkup(data) {
             </div>
             <svg class="deco-spring" viewBox="0 0 150 110" aria-hidden="true"><path d="M12 90 C-1 52 34 30 45 67 S79 102 72 57 S112 15 111 58 S146 88 137 22" fill="none" stroke="#ff7547" stroke-width="17" stroke-linecap="round" /></svg>
             <svg class="deco-arrow" viewBox="0 0 130 80" aria-hidden="true"><path d="M5 47 Q30 75 55 44 Q74 14 51 19 Q29 24 64 44 Q87 54 116 9 M95 12 L116 9 L112 31" fill="none" stroke="#252521" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            <span class="polaroid-sparkle one" aria-hidden="true">✦</span>
-            <span class="polaroid-sparkle two" aria-hidden="true">✦</span>
           </div>
         </div>
       </div>
@@ -598,17 +596,6 @@ function contactMarkup(data) {
       )
       .join("")}
         </div>
-      </div>
-
-      <div class="contact-col">
-        <h3 class="col-heading">Quick Links</h3>
-        <ul class="quick-links">
-          ${data.nav
-      // ใช้ flatMap เพื่อดึงเมนูย่อยออกมาเรียงต่อกัน และตัดคำว่า MORE ทิ้งไป
-      .flatMap((n) => n.subLinks ? n.subLinks : [n])
-      .map((n) => `<li><a href="${escapeAttr(n.href)}">${n.label}</a></li>`)
-      .join("")}
-        </ul>
       </div>
 
       <div class="contact-col">
