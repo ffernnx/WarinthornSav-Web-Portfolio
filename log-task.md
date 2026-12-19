@@ -642,3 +642,10 @@ Must be served over HTTP so `fetch()` works — `python3 -m http.server 8080`.
 - Desktop project roles made slightly larger than type text.
 - Achievement pills normalized to category pill size/radius in cards and lightbox.
 - Experience organization text made slightly bolder.
+
+### Entry — 2026-12-19 v14
+- Based on v13. Matched certificate VIEW CREDENTIAL to the site's pill-button language and right-aligned it.
+- Tightened shared lightbox title/type/role/description spacing to the supplied reference and enlarged desktop overlay typography.
+- Added a final desktop-only, high-specificity Type rule (1.12rem) so legacy overrides can no longer keep Type small.
+- Added extra desktop-only bottom padding to Contact.
+- No .git/.gitkeep included.

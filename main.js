@@ -252,7 +252,6 @@ function heroMarkup(data) {
   <section id="hero" class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="hero-eyebrow hero-eyebrow-spacer" aria-hidden="true"></p>
         <h1 class="hero-name">${p.name}</h1>
         <ul class="hero-roles">${p.roles.map((r) => `<li>${r}</li>`).join("")}</ul>
         <p class="hero-tagline">${p.tagline}</p>
@@ -566,13 +565,13 @@ function certificationsMarkup(data) {
         (c, i) => {
           // เช็คว่ามีรูปหรือลิงก์ไหม ถ้ามีให้สร้างโครงสร้างขึ้นมา
           const imgHTML = c.image ? `<img src="${escapeAttr(c.image)}" alt="${escapeAttr(c.title)}" class="cert-img" loading="lazy">` : "";
-          const linkHTML = c.url ? `<a href="${escapeAttr(c.url)}" target="_blank" rel="noopener noreferrer" class="cert-link">View Credential &rarr;</a>` : "";
+          const linkHTML = c.url ? `<a href="${escapeAttr(c.url)}" target="_blank" rel="noopener noreferrer" class="cert-link">VIEW CREDENTIAL</a>` : "";
 
           return `
           <article class="cert-card" data-reveal>
             <div class="cert-badge">${String(i + 1).padStart(2, "0")}</div>
             <h3>${c.title}</h3>
-            <p>${c.issuer}</p>
+            <p class="cert-issuer">${c.issuer}</p>
             ${imgHTML}
             ${linkHTML}
           </article>`;

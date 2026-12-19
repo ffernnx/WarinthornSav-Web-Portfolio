@@ -5253,3 +5253,82 @@ body.certificate-modal-open {
 
 /* Slightly stronger organisation names in Experience. */
 #experience .timeline-item p { font-weight: 650 !important; }
+\n\n/* ========================================================================\n   2026-12-19 — v13 hero/card/certificate typography cleanup\n   ======================================================================== */\n/* HELLO I'M spacer is removed from markup: no blank slot before the name. */\n#hero .hero-eyebrow-spacer { display: none !important; min-height: 0 !important; margin: 0 !important; }\n\n/* Keep title and role visually close on cards and in the shared overlay. */\n.project-body h3 { margin-bottom: -0.18rem !important; }\n.project-body .project-role { margin-top: -0.08rem !important; }\n#lightbox-title { margin-bottom: -0.08rem !important; }\n#lightbox-role { margin-top: -0.08rem !important; }\n\n/* Role is independently scalable at every breakpoint. */\n.project-role,\n.lightbox-role {\n  font-size: 1rem !important;\n  line-height: 1.38 !important;\n}\n@media (min-width: 821px) {\n  .project-role,\n  .lightbox-role { font-size: 1.12rem !important; line-height: 1.38 !important; }\n  .project-meta.project-type-row .card-type,\n  .project-body .card-type,\n  #lightbox-meta .card-type,\n  #lightbox-meta > span:not(.achievement) { font-size: 0.98rem !important; }\n}\n@media (max-width: 820px) {\n  .project-role,\n  .lightbox-role { font-size: 0.92rem !important; }\n}\n@media (max-width: 480px) {\n  .project-role,\n  .lightbox-role { font-size: 0.9rem !important; }\n}\n\n/* Certificate issuer follows the role typography and blue subtitle treatment. */\n#certifications .cert-card .cert-issuer {\n  font-family: var(--font-display) !important;\n  font-size: 1rem !important;\n  line-height: 1.38 !important;\n  font-weight: 500 !important;\n  color: #071FA8 !important;\n  margin-top: 0.15rem !important;\n}\n@media (min-width: 821px) {\n  #certifications .cert-card .cert-issuer { font-size: 1.12rem !important; }\n}\n@media (max-width: 820px) {\n  #certifications .cert-card .cert-issuer { font-size: 0.92rem !important; }\n}\n\n/* Credential action is a real pill button aligned to the card's right edge. */\n#certifications .cert-card .cert-link {\n  align-self: flex-end !important;\n  display: inline-flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  width: auto !important;\n  margin: auto 0 0 auto !important;\n  padding: 0.7em 1.15em !important;\n  border: 1px solid var(--ink) !important;\n  border-radius: 999px !important;\n  background: var(--ink) !important;\n  color: var(--canvas) !important;\n  font-size: 0.86rem !important;\n  font-weight: 700 !important;\n  line-height: 1 !important;\n  text-transform: uppercase !important;\n  letter-spacing: 0.03em !important;\n  text-decoration: none !important;\n}\n#certifications .cert-card .cert-link:hover {\n  background: #443f34 !important;\n  color: var(--canvas) !important;\n  transform: translateY(-2px);\n}\n@media (max-width: 820px) {\n  #certifications .cert-card .cert-link { font-size: 0.78rem !important; padding: 0.68em 1em !important; }\n}\n
+/* ========================================================================
+   2026-12-19 — v14 desktop type + overlay rhythm + certificate CTA
+   ======================================================================== */
+/* Certificate credential matches the Home/Contact pill-button language. */
+#certifications .cert-card .cert-link {
+  align-self: flex-end !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  margin: auto 0 0 auto !important;
+  padding: 0.85em 1.6em !important;
+  border: 1px solid var(--ink) !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0 !important;
+  text-decoration: none !important;
+  transition: transform var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease) !important;
+}
+#certifications .cert-card .cert-link:hover {
+  background: var(--canvas-alt) !important;
+  color: var(--ink) !important;
+  transform: translateY(-3px) rotate(1deg) !important;
+}
+
+/* Shared overlay: compact editorial rhythm like the supplied right-hand reference. */
+#lightbox .lightbox-body {
+  gap: 0 !important;
+}
+#lightbox-categories { margin: 0 0 0.65rem !important; }
+#lightbox-title {
+  margin: 0 0 0.18rem !important;
+  line-height: 1.08 !important;
+}
+#lightbox-meta {
+  margin: 0 0 0.3rem !important;
+  line-height: 1.18 !important;
+}
+#lightbox-role {
+  margin: 0 0 0.38rem !important;
+  line-height: 1.3 !important;
+}
+#lightbox-desc {
+  margin: 0 !important;
+  line-height: 1.55 !important;
+}
+
+@media (min-width: 821px) {
+  /* Force Type to a visibly larger desktop size after every legacy rule. */
+  .project-card .project-meta.project-type-row .card-type,
+  .project-card .project-body .card-type,
+  #lightbox #lightbox-meta .card-type,
+  #lightbox #lightbox-meta > span:not(.achievement) {
+    font-size: 1.12rem !important;
+    line-height: 1.25 !important;
+  }
+
+  /* Overlay typography is enlarged as a group, while Role stays above Type. */
+  #lightbox-title { font-size: 2.35rem !important; }
+  #lightbox-role { font-size: 1.2rem !important; }
+  #lightbox-desc { font-size: 1.05rem !important; }
+
+  /* More breathing room below Contact on desktop only. */
+  #contact.footer-contact { padding-bottom: 7rem !important; }
+}
+
+@media (max-width: 820px) {
+  #certifications .cert-card .cert-link {
+    padding: 0.75em 1.25em !important;
+    font-size: 0.82rem !important;
+  }
+}
