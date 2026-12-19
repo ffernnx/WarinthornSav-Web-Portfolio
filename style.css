@@ -5603,3 +5603,44 @@ body.certificate-modal-open {
 /* Certificate: breathing room between certificate image and credential action. */
 #certifications .cert-card .cert-img { margin-bottom: 1rem !important; }
 #certifications .cert-card .cert-link { margin-top: 0.25rem !important; }
+
+/* 2026-12-19: Restore in-card carousel motion. The card flattening rule above
+   must not cancel the track's JavaScript translateX transform. */
+.project-card .project-visual .carousel-track {
+  transform: translateX(0%);
+  /* JS sets inline transform as slides change; avoid !important here. */
+}
+/* A more specific earlier !important transform:none must be neutralized:
+   CSS transform on the track is driven by a custom property instead. */
+.project-card .project-visual .carousel-track {
+  transform: translateX(var(--card-carousel-offset, 0%)) !important;
+}
+
+/* Art cards: white letterboxing, never a dark/blurred background. */
+#art-grid .project-visual,
+#art-grid .carousel-container,
+#art-grid .carousel-track,
+#art-grid .carousel-slide {
+  background: #fff !important;
+}
+#art-grid .carousel-slide .media-bg { display: none !important; }
+#art-grid .carousel-slide .media-fg {
+  object-fit: contain !important;
+  background: #fff !important;
+}
+
+/* Carousel visibility fix: the track must NOT clip its own slides.
+   Only the viewport clips the moving track; otherwise translating the
+   track moves its clipped first slide out of view and cards look blank. */
+.project-card .project-visual .carousel-container {
+  overflow: hidden !important;
+}
+.project-card .project-visual .carousel-track {
+  overflow: visible !important;
+  max-width: none !important;
+}
+.project-card .project-visual .carousel-slide {
+  flex: 0 0 100% !important;
+  min-width: 100% !important;
+  overflow: hidden !important;
+}
