@@ -1230,11 +1230,7 @@ function initScrollTop() {
    CUSTOM BEHAVIOURS: Carousel & Zoom
    ========================================================================= */
 function initCarousels() {
-  if (window.carouselIntervals) window.carouselIntervals.forEach(clearInterval);
-  window.carouselIntervals = [];
-
   document.querySelectorAll('.carousel-container').forEach(carousel => {
-    // Opening a lightbox re-runs initialization. Never attach duplicate listeners.
     if (carousel.dataset.carouselInitialized === 'true') return;
     const track = carousel.querySelector('.carousel-track');
     const slides = [...carousel.querySelectorAll('.carousel-slide')];
@@ -1243,63 +1239,91 @@ function initCarousels() {
     if (!track || count <= 1) return;
     carousel.dataset.carouselInitialized = 'true';
 
-    // Duplicate the first slide at the end so the automatic loop always
-    // travels forward, including the last-to-first transition.
-    const loopSlide = slides[0].cloneNode(true);
-    loopSlide.setAttribute('aria-hidden', 'true');
-    loopSlide.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
-    track.appendChild(loopSlide);
+    // The duplicate makes the final-to-first slide travel in the same direction.
+    const firstClone = slides[0].cloneNode(true);
+    firstClone.setAttribute('aria-hidden', 'true');
+    firstClone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    track.appendChild(firstClone);
+    const lastClone = slides[count - 1].cloneNode(true);
+    lastClone.setAttribute('aria-hidden', 'true');
+    lastClone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    track.insertBefore(lastClone, track.firstChild);
+
+    let position = 1;
     let index = 0;
-    let autoSlide;
-    let wrapping = false;
+    let timer = null;
+    let pendingReset = null;
     const inCard = !!carousel.closest('.project-card');
-    const setPosition = (position, animate = true) => {
+    const setPosition = (pos, animate = true) => {
       track.style.transition = animate ? 'transform 0.6s cubic-bezier(0.25, 1, 0.5, 1)' : 'none';
-      const offset = `${-position * 100}%`;
+      const offset = `${-pos * 100}%`;
       if (inCard) track.style.setProperty('--card-carousel-offset', offset);
       else track.style.transform = `translateX(${offset})`;
     };
-    const moveTo = (next) => {
-      // When advancing past the last real slide, animate onto the duplicate
-      // of slide 1, then silently reset to the actual slide 1.
-      if (wrapping) {
-        wrapping = false;
-        setPosition(0, false);
+    const paused = () => {
+      if (!carousel.isConnected || document.hidden) return true;
+      if (carousel.querySelector('.is-zoomed')) return true;
+      const lightbox = document.getElementById('lightbox');
+      if (lightbox?.classList.contains('is-open')) {
+        // Cards remain still while the visitor is viewing the enlarged overlay.
+        if (!carousel.closest('#lightbox')) return true;
+      } else if (carousel.closest('#lightbox')) return true;
+      return false;
+    };
+    const schedule = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (paused()) { schedule(); return; }
+        advance(1);
+      }, 3000);
+    };
+    const advance = (delta) => {
+      if (pendingReset !== null) {
+        position = pendingReset;
+        pendingReset = null;
+        setPosition(position, false);
+        // Flush layout so the next animation starts from the real slide.
+        void track.offsetWidth;
       }
-      const forwardWrap = next === count;
-      index = forwardWrap ? 0 : (next + count) % count;
-      carousel.querySelectorAll('.is-zoomed').forEach(el => el.classList.remove('is-zoomed'));
+      position += delta;
+      index = (index + delta + count) % count;
       dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
-      if (forwardWrap) {
-        wrapping = true;
-        setPosition(count);
-      } else {
-        setPosition(index);
-      }
+      if (position === count + 1) pendingReset = 1;
+      if (position === 0) pendingReset = count;
+      setPosition(position, true);
+      schedule();
     };
     track.addEventListener('transitionend', e => {
-      if (e.target !== track || e.propertyName !== 'transform' || !wrapping) return;
-      wrapping = false;
-      setPosition(0, false);
+      if (e.target !== track || e.propertyName !== 'transform' || pendingReset === null) return;
+      position = pendingReset;
+      pendingReset = null;
+      setPosition(position, false);
     });
-    const restartAuto = () => {
-      clearInterval(autoSlide);
-      autoSlide = setInterval(() => {
-        if (!carousel.isConnected || carousel.querySelector('.is-zoomed')) return;
-        // Avoid moving hidden carousels behind the lightbox.
-        if (carousel.closest('#lightbox') && !document.getElementById('lightbox')?.classList.contains('is-open')) return;
-        moveTo(index + 1);
-      }, 3000);
-      window.carouselIntervals.push(autoSlide);
+    const goTo = target => {
+      if (paused()) return;
+      const normalized = (target + count) % count;
+      if (normalized === index) { schedule(); return; }
+      // Dots can jump directly; arrows and autoplay use the seamless clones.
+      if (pendingReset !== null) {
+        position = pendingReset;
+        pendingReset = null;
+        setPosition(position, false);
+        void track.offsetWidth;
+      }
+      index = normalized;
+      position = normalized + 1;
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+      setPosition(position);
+      schedule();
     };
     carousel.querySelector('.carousel-prev')?.addEventListener('click', e => {
-      e.stopPropagation(); moveTo(index - 1); restartAuto();
+      e.stopPropagation(); advance(-1);
     });
     carousel.querySelector('.carousel-next')?.addEventListener('click', e => {
-      e.stopPropagation(); moveTo(index + 1); restartAuto();
+      e.stopPropagation(); advance(1);
     });
     dots.forEach((dot, i) => dot.addEventListener('click', e => {
-      e.stopPropagation(); moveTo(i); restartAuto();
+      e.stopPropagation(); goTo(i);
     }));
     let touchStartX = null;
     carousel.addEventListener('touchstart', e => {
@@ -1309,18 +1333,23 @@ function initCarousels() {
       if (touchStartX === null) return;
       const dx = e.changedTouches[0].screenX - touchStartX;
       touchStartX = null;
-      if (Math.abs(dx) < 40) return;
-      moveTo(index + (dx < 0 ? 1 : -1)); restartAuto();
+      if (Math.abs(dx) < 40 || paused()) return;
+      advance(dx < 0 ? 1 : -1);
     }, { passive: true });
-    setPosition(0, false);
-    restartAuto();
+    // Reset the three-second dwell when the user enters/exits zoom.
+    carousel.addEventListener('carousel-zoom-change', () => schedule());
+    setPosition(position, false);
+    schedule();
   });
 }
 
 function initZoom() {
   document.querySelectorAll('.zoomable').forEach(container => {
+    if (container.dataset.zoomInitialized === 'true') return;
+    container.dataset.zoomInitialized = 'true';
     container.addEventListener('dblclick', (e) => {
       const isZoomed = container.classList.toggle('is-zoomed');
+      container.closest('.carousel-container')?.dispatchEvent(new Event('carousel-zoom-change'));
 
       // ชี้เป้าไปที่รูปภาพหลัก (.media-fg)
       const img = container.querySelector('.media-fg');
@@ -1344,7 +1373,9 @@ function initZoom() {
     });
 
     container.addEventListener('mouseleave', () => {
+      const wasZoomed = container.classList.contains('is-zoomed');
       container.classList.remove('is-zoomed');
+      if (wasZoomed) container.closest('.carousel-container')?.dispatchEvent(new Event('carousel-zoom-change'));
       const img = container.querySelector('.media-fg');
       if (img) img.style.transformOrigin = `center center`;
     });
