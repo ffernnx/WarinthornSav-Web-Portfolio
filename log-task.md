@@ -562,3 +562,24 @@ Must be served over HTTP so `fetch()` works — `python3 -m http.server 8080`.
   - grep for stale paths (`css/…`, `js/…`, `data/portfolio…`, `../data`) —
     only 2 harmless CSS comment hits, both fixed.
 - Reported completion to the user.
+
+### Entry — 2026-12-19 UI refinement follow-up
+- Reduced Hero role pill typography, padding, and spacing.
+- Certificate card titles now render uppercase via CSS.
+- Increased Skills card heading/tag font sizes on mobile while retaining compact vertical layout.
+- Added phone icon and clickable 098-414-5563 beneath Email in Get in Touch.
+- Removed the copyright / Built by hand footer output.
+- Files modified: style.css, main.js, log-task.md.
+
+### 2026-12-19 — Role pills, Certificate typography, Contact phone, Mobile Skills refinement
+- Increased Hero role pill typography and padding from the previous compact pass.
+- Matched Certificate card title typography to Project card titles using the display font, weight 500, and the same responsive type token.
+- Made the phone number in Get in Touch bold to match the email emphasis.
+- Increased Skills category/tag font sizes on mobile while retaining compact card padding and tag spacing.
+- No content or layout structure changed.
+
+### 2026-12-19 — Mobile Contact placement + role pill sizing
+- Mobile Contact changed from one stacked column to two side-by-side columns: Warinthorn S./LinkedIn/Resume on one side and Get in Touch (Email/Tel) directly beside it.
+- Desktop Contact layout remains unchanged.
+- Increased hero role pill font size and padding globally, with proportional mobile sizing.
+- Kept the existing compact mobile Skills treatment unchanged.
