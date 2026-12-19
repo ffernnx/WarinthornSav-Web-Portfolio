@@ -649,3 +649,26 @@ Must be served over HTTP so `fetch()` works — `python3 -m http.server 8080`.
 - Added a final desktop-only, high-specificity Type rule (1.12rem) so legacy overrides can no longer keep Type small.
 - Added extra desktop-only bottom padding to Contact.
 - No .git/.gitkeep included.
+
+### Entry v15 — 2026-12-19
+- Moved only Hero copy down slightly; portrait unchanged.
+- Increased Type-to-Role spacing in cards and lightbox.
+- Clipped card media inside card visual bounds while leaving tape overlay visible.
+- Matched certificate issuer typography to Role and retained #071FA8.
+
+### Entry — 2026-12-19 v16
+- Continued from v15.
+- Moved only Hero copy down further; portrait position unchanged.
+- Increased Type-to-Role spacing on all cards and shared lightbox.
+- Added lightbox Categories-to-Title spacing.
+- Set all card/lightbox Role text to the same display font as titles.
+- Enforced hard media clipping inside cards while preserving the tape overlay.
+- Restyled VIEW CREDENTIAL to match the LinkedIn/Resume pill-button language.
+
+### v17 update — 2026-12-19
+- Based on v16.
+- Moved only Hero copy farther down; portrait unchanged.
+- Restored tighter card-only Type-to-Role spacing; overlay spacing unchanged.
+- Tightened wrapped card-title line-height to match overlay rhythm.
+- Hard-reset transforms/rotation/skew on card media layers so visuals sit flat and aligned inside cards; tape excluded.
+- Left-aligned VIEW CREDENTIAL while retaining LinkedIn/Resume-style pill treatment.

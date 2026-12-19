@@ -5332,3 +5332,221 @@ body.certificate-modal-open {
     font-size: 0.82rem !important;
   }
 }
+
+/* ========================================================================
+   2026-12-19 — v15 hero copy offset + card media containment + role rhythm
+   ======================================================================== */
+/* Move only the Hero text column down slightly; portrait stays untouched. */
+#hero .hero-copy {
+  transform: translateY(0.65rem) !important;
+}
+
+/* Give Type -> Role a clearer gap on every card and in the shared overlay. */
+.project-body .project-meta.project-type-row {
+  margin-bottom: 0.42rem !important;
+}
+.project-body .project-role {
+  margin-top: 0 !important;
+}
+#lightbox-meta {
+  margin-bottom: 0.48rem !important;
+}
+#lightbox-role {
+  margin-top: 0 !important;
+}
+
+/* Keep all card media clipped inside the card boundary. The tape remains a
+   separate overlay and is intentionally allowed to sit above the top edge. */
+.project-card {
+  overflow: visible !important;
+}
+.project-card .project-visual {
+  overflow: hidden !important;
+  border-radius: inherit inherit 0 0;
+}
+.project-card .project-visual .visual-media,
+.project-card .project-visual .carousel-container,
+.project-card .project-visual .carousel-track,
+.project-card .project-visual .carousel-slide {
+  overflow: hidden !important;
+  max-width: 100% !important;
+}
+.project-card .project-visual img,
+.project-card .project-visual video,
+.project-card .project-visual .media-fg,
+.project-card .project-visual .media-bg {
+  max-width: 100% !important;
+  max-height: 100% !important;
+}
+
+/* Coursera/issuer is exactly the same typography as Role, with blue subtitle color. */
+#certifications .cert-card .cert-issuer {
+  font-family: var(--font-display) !important;
+  font-size: 1rem !important;
+  line-height: 1.38 !important;
+  font-weight: 500 !important;
+  color: #071FA8 !important;
+}
+
+@media (min-width: 821px) {
+  #certifications .cert-card .cert-issuer {
+    font-size: 1.2rem !important;
+    line-height: 1.3 !important;
+  }
+}
+@media (max-width: 820px) {
+  #hero .hero-copy { transform: translateY(0.5rem) !important; }
+  #certifications .cert-card .cert-issuer { font-size: 0.92rem !important; }
+}
+@media (max-width: 480px) {
+  #certifications .cert-card .cert-issuer { font-size: 0.9rem !important; }
+}
+
+/* ========================================================================
+   2026-12-19 — v16 final enforced card/overlay rhythm + containment
+   ======================================================================== */
+/* Move only the Hero text column further down. Portrait remains untouched. */
+#hero .hero-copy { transform: translateY(1.05rem) !important; }
+@media (max-width: 820px) { #hero .hero-copy { transform: translateY(0.85rem) !important; } }
+
+/* Role uses the exact same display face as card titles at every breakpoint. */
+.project-role,
+.lightbox-role,
+#lightbox-role {
+  font-family: var(--font-display) !important;
+  font-weight: 500 !important;
+}
+
+/* Enforce a visible Type -> Role gap on every project/art/activity card. */
+.project-body .project-meta.project-type-row {
+  margin-bottom: 0.72rem !important;
+}
+.project-body .project-role {
+  margin-top: 0 !important;
+}
+
+/* Overlay: categories sit clearly above title, then Type -> Role has breathing room. */
+#lightbox-categories {
+  margin-bottom: 0.8rem !important;
+}
+#lightbox-title {
+  margin-top: 0 !important;
+}
+#lightbox-meta {
+  margin-top: 0.18rem !important;
+  margin-bottom: 0.78rem !important;
+}
+#lightbox-role { margin-top: 0 !important; }
+
+/* HARD media containment: card itself clips its visual content. The tape is
+   redrawn on the card (not inside the clipped visual) so it can still overlap. */
+.project-card {
+  overflow: hidden !important;
+  position: relative !important;
+}
+.project-card .project-visual {
+  overflow: hidden !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  border-radius: 0 !important;
+  contain: paint !important;
+}
+.project-card .project-visual .visual-media,
+.project-card .project-visual .carousel-container,
+.project-card .project-visual .carousel-track,
+.project-card .project-visual .carousel-slide {
+  overflow: hidden !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+}
+.project-card .project-visual img,
+.project-card .project-visual video,
+.project-card .project-visual .media-fg,
+.project-card .project-visual .media-bg {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  box-sizing: border-box !important;
+}
+/* Preserve the existing tape visually above the image while keeping it inside
+   the card clipping boundary. */
+.project-card .project-visual::before {
+  top: 0 !important;
+  transform: translate(-50%, -48%) rotate(-2deg) !important;
+  z-index: 20 !important;
+}
+
+/* Credential button uses the same base .btn language as LinkedIn/Resume. */
+#certifications .cert-card .cert-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: flex-end !important;
+  width: auto !important;
+  margin: auto 0 0 auto !important;
+  padding: 0.85em 1.6em !important;
+  border: 1px solid var(--ink) !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  transition: transform var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease) !important;
+}
+#certifications .cert-card .cert-link:hover {
+  transform: translateY(-3px) rotate(1deg) !important;
+  background: var(--canvas-alt) !important;
+  color: var(--ink) !important;
+}
+
+/* ========================================================================
+   2026-12-19 — v17 requested refinements
+   ======================================================================== */
+/* Hero: move only the copy farther down; portrait remains unchanged. */
+#hero .hero-copy { transform: translateY(1.35rem) !important; }
+@media (max-width: 820px) { #hero .hero-copy { transform: translateY(1.05rem) !important; } }
+
+/* Card-only rhythm: restore the tighter Type -> Role spacing from before v16. */
+.project-body .project-meta.project-type-row { margin-bottom: 0.28rem !important; }
+.project-body .project-role { margin-top: 0 !important; }
+
+/* Card titles that wrap use the same tight line rhythm as the overlay title. */
+.project-body h3 { line-height: 1.08 !important; }
+
+/* Force the visual plane itself to be square/flat inside every card.
+   Card tilt may still affect the whole card, but the media can no longer carry
+   an inherited/skewed transform of its own. Tape is intentionally excluded. */
+.project-card .project-visual,
+.project-card .project-visual .visual-media,
+.project-card .project-visual .carousel-container,
+.project-card .project-visual .carousel-track,
+.project-card .project-visual .carousel-slide,
+.project-card .project-visual img,
+.project-card .project-visual video,
+.project-card .project-visual .media-fg,
+.project-card .project-visual .media-bg {
+  transform: none !important;
+  rotate: 0deg !important;
+  skew: none !important;
+  border-radius: 0 !important;
+}
+.project-card .project-visual {
+  inset: auto !important;
+  margin: 0 !important;
+  clip-path: inset(0) !important;
+}
+
+/* Credential button: same pill language, now left aligned. */
+#certifications .cert-card .cert-link {
+  align-self: flex-start !important;
+  margin: auto auto 0 0 !important;
+}
