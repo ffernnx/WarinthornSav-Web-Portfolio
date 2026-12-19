@@ -613,3 +613,17 @@ Must be served over HTTP so `fetch()` works — `python3 -m http.server 8080`.
 - Mobile only: increased spacing between each Skills card title and its item tags while keeping card padding compact.
 - Mobile only: increased Hero/Profile top spacing slightly from v6 (125→129px at <=820px, 120→124px at <=480px).
 - No .git/.gitkeep included.
+
+### v9 — 2026-12-19
+- Added decorative white/black cursor to browser-window Hero profile while preserving the existing 3D tilt container.
+- Project card and project overlay top metadata now place category/filter labels on the left and achievement award on the right in the same row.
+- Artwork/activity overlay awards are kept in the top metadata area; type/subtitle is separated below the title.
+- Unified card and overlay type/subtitle styling: no border/pill, #071FA8, display/title font family, role-sized text, tighter title-to-subtitle spacing.
+- Kept package free of .git/.gitkeep.
+
+### v10 — 2026-12-19
+- Increased Type/Subtitle font size across Project, Creative & Art, Activity cards and lightbox overlays.
+- Standardized all card/overlay type subtitles as borderless `#071FA8` text using the display/title font.
+- Moved achievement badges closer to category/filter tags by removing auto push-to-right in cards and overlays.
+- Updated Creative & Art card type markup to use the same `project-type-row` / `card-type` system.
+- Preserved all existing content and interactions; no `.git` metadata included.

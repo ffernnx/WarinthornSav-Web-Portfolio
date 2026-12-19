@@ -264,9 +264,18 @@ function heroMarkup(data) {
       <div class="hero-portrait">
         <div class="portrait-stack">
           <div class="polaroid-3d" id="polaroid-3d">
-            <div class="portrait-frame">
-              <img src="${escapeAttr(p.photo || "assets/images/profile.jpg")}" alt="Portrait of ${escapeAttr(p.name)}" id="profile-photo" loading="eager" />
+            <div class="portrait-frame window-profile-frame">
+              <div class="window-profile-bar" aria-hidden="true">
+                <span class="window-dot window-dot-red"></span>
+                <span class="window-dot window-dot-yellow"></span>
+                <span class="window-dot window-dot-green"></span>
+                <span class="window-expand">↗</span>
+              </div>
+              <div class="window-profile-photo">
+                <img src="${escapeAttr(p.photo || "assets/images/profile.jpg")}" alt="Portrait of ${escapeAttr(p.name)}" id="profile-photo" loading="eager" />
+              </div>
             </div>
+            <svg class="window-profile-cursor" viewBox="0 0 72 88" aria-hidden="true"><path d="M8 5 L60 50 L39 54 L51 79 L38 85 L26 59 L10 73 Z" fill="#fff" stroke="#252521" stroke-width="5" stroke-linejoin="round"/></svg>
             <div class="polaroid-tape" aria-hidden="true"></div>
             <span class="deco-star" aria-hidden="true">★</span>
             <div class="deco-flower" aria-hidden="true">
@@ -329,10 +338,7 @@ function aboutMarkup(data) {
 }
 
 function projectMeta(p) {
-  return [
-    `<span>${p.type}</span>`,
-    p.achievement ? `<span class="achievement">${p.achievement}</span>` : "",
-  ].join("");
+  return `<span class="card-type">${escapeHtml(p.type)}</span>`;
 }
 
 function projectCard(p) {
@@ -357,14 +363,13 @@ function projectCard(p) {
           </div>
           <div class="project-body">
             
-            <div class="project-meta">
-              ${(p.categories || []).map(c => `<span class="tag-category" data-category="${escapeAttr(c)}">${escapeHtml(c)}</span>`).join("")}
+            <div class="project-meta project-category-row project-meta-topline">
+              <div class="meta-categories">${(p.categories || []).map(c => `<span class="tag-category" data-category="${escapeAttr(c)}">${escapeHtml(c)}</span>`).join("")}</div>
+              ${p.achievement ? `<span class="achievement">${escapeHtml(p.achievement)}</span>` : ""}
             </div>
-            
             <h3 style="margin-top: 0.2rem;">${p.title}</h3>
-            
-            <div class="project-meta" style="margin-bottom: 0.2rem;">
-              ${projectMeta(p)}
+            <div class="project-meta project-type-row" style="margin-bottom: 0.2rem;">
+              <span class="card-type">${escapeHtml(p.type)}</span>
             </div>
             
             <p class="project-role">${p.role}</p>
@@ -418,9 +423,9 @@ function artPiece(a) {
             
             <h3 style="margin-top: 0.2rem;">${a.title}</h3>
             
-            <div class="project-meta" style="margin-bottom: 0.2rem;">
-              <span>${escapeHtml(type)}</span>
-              ${achieveHTML}
+            ${achieveHTML ? `<div class="project-meta project-meta-topline creative-meta-topline">${achieveHTML}</div>` : ""}
+            <div class="project-meta project-type-row" style="margin-bottom: 0.2rem;">
+              <span class="card-type">${escapeHtml(type)}</span>
             </div>
             
             <!-- ลบ Role (Designer) ออก และใส่เป็นข้อความบรรยาย (Description) แทน -->
@@ -524,11 +529,10 @@ function activityPiece(a) {
       </div>
       <div class="project-body">
         
+        ${a.achievement ? `<div class="project-meta project-meta-top"><span class="achievement">${escapeHtml(a.achievement)}</span></div>` : ""}
         <h3 style="margin-top: 0.2rem;">${a.title}</h3>
-        
-        <div class="project-meta" style="margin-bottom: 0.2rem;">
-          <span>${escapeHtml(type)}</span>
-          ${achieveHTML}
+        <div class="project-meta project-type-row" style="margin-bottom: 0.2rem;">
+          <span class="card-type">${escapeHtml(type)}</span>
         </div>
         
         <p class="project-role">${escapeHtml(role)}</p>
@@ -820,7 +824,8 @@ function initCertificateModal() {
 }
 
 function projectLightbox(p) {
-  const catsHTML = (p.categories || []).map(c => `<span class="tag-category" data-category="${escapeAttr(c)}">${escapeHtml(c)}</span>`).join("");
+  const cats = (p.categories || []).map(c => `<span class="tag-category" data-category="${escapeAttr(c)}">${escapeHtml(c)}</span>`).join("");
+  const catsHTML = `<div class="meta-categories">${cats}</div>${p.achievement ? `<span class="achievement">${escapeHtml(p.achievement)}</span>` : ""}`;
   openLightbox({
     title: p.title,
     role: p.role,
@@ -839,13 +844,13 @@ function artworkLightbox(a) {
   const desc = a.description || "เพิ่มคำอธิบายผลงานของคุณได้ที่นี่ (สามารถแก้ไขได้ในไฟล์ data.json)";
   const achieveHTML = a.achievement ? `<span class="achievement">${a.achievement}</span>` : "";
 
-  const metaHTML = `<span>${escapeHtml(type)}</span>${achieveHTML}`;
+  const metaHTML = `<span class="card-type">${escapeHtml(type)}</span>`;
 
   openLightbox({
     title: a.title,
     role: "", // ลบ role ออกเพื่อให้ว่าง
     desc: desc, // ดึงข้อความบรรยายมาแสดง
-    categoriesHTML: "", // ลบหมวดหมู่ tag บนสุดออก
+    categoriesHTML: achieveHTML, // award stays on the top metadata row
     metaHTML: metaHTML,
     item: a,
     kind: "artworks",
@@ -864,8 +869,8 @@ function activityLightbox(a) {
     title: a.title,
     role: role,
     desc: desc,
-    categoriesHTML: "",
-    metaHTML: `<span>${escapeHtml(type)}</span>${achieveHTML}`, // ใส่ Tag พร้อมรางวัลใน Lightbox
+    categoriesHTML: achieveHTML,
+    metaHTML: `<span class="card-type">${escapeHtml(type)}</span>`,
     item: a,
     kind: "activities",
     fallbackSeed: a.id,
