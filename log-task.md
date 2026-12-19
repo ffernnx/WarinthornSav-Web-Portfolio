@@ -627,3 +627,18 @@ Must be served over HTTP so `fetch()` works — `python3 -m http.server 8080`.
 - Moved achievement badges closer to category/filter tags by removing auto push-to-right in cards and overlays.
 - Updated Creative & Art card type markup to use the same `project-type-row` / `card-type` system.
 - Preserved all existing content and interactions; no `.git` metadata included.
+
+### Entry — 2026-12-19 v11
+- Removed visible `HELLO, I'M` while preserving its vertical space so the remaining Hero copy does not move.
+- Enlarged the browser-style Hero profile while retaining its existing 3D tilt interaction; removed the top-right expand-arrow icon only.
+- Updated About wording to “a fourth-year ICT student at Mahidol University, Specializing in Interactive Multimedia.” and synchronized data.json.
+- Increased project/activity role font slightly on desktop only.
+- Tightened title-to-type/subtitle spacing across cards and lightbox overlays.
+- Increased Skills category-title scale to align with Experience titles and made Skills items slightly bolder.
+- Removed any .git/.gitkeep artifacts before packaging.
+
+### Entry v12 — 2026-12-19
+- Removed leftover hero eyebrow green decoration while preserving spacing.
+- Desktop project roles made slightly larger than type text.
+- Achievement pills normalized to category pill size/radius in cards and lightbox.
+- Experience organization text made slightly bolder.

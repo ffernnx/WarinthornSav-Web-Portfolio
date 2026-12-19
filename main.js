@@ -252,7 +252,7 @@ function heroMarkup(data) {
   <section id="hero" class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="hero-eyebrow">HELLO, I'M</p>
+        <p class="hero-eyebrow hero-eyebrow-spacer" aria-hidden="true"></p>
         <h1 class="hero-name">${p.name}</h1>
         <ul class="hero-roles">${p.roles.map((r) => `<li>${r}</li>`).join("")}</ul>
         <p class="hero-tagline">${p.tagline}</p>
@@ -269,7 +269,6 @@ function heroMarkup(data) {
                 <span class="window-dot window-dot-red"></span>
                 <span class="window-dot window-dot-yellow"></span>
                 <span class="window-dot window-dot-green"></span>
-                <span class="window-expand">↗</span>
               </div>
               <div class="window-profile-photo">
                 <img src="${escapeAttr(p.photo || "assets/images/profile.jpg")}" alt="Portrait of ${escapeAttr(p.name)}" id="profile-photo" loading="eager" />
@@ -306,7 +305,7 @@ function aboutMarkup(data) {
         </div>
         
         <div style="font-family: var(--font-display); font-size: var(--step-2); color: var(--ink); font-weight: 400; max-width: 58ch; line-height: 1.5;">
-          Hi, I’m <strong style="color: #785dc8; font-weight: 600;">Warinthorn Savetamornkul (Fern), <br> a senior ICT student at Mahidol University</strong>. Specializing in Interactive Multimedia.<br><br>
+          Hi, I’m <strong style="color: #785dc8; font-weight: 600;">Warinthorn Savetamornkul (Fern), <br> a fourth-year ICT student at Mahidol University</strong>, Specializing in Interactive Multimedia.<br><br>
           I’m passionate about <strong style="color: #c9517c; font-weight: 600;">UX/UI design, Frontend development, Product design,</strong> and <strong style="color: #c9517c; font-weight: 600;">2D Animation</strong>. I love collaborating with others to turn complex ideas into intuitive, user-centered digital experiences.
         </div>
       </div>
