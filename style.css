@@ -5550,3 +5550,56 @@ body.certificate-modal-open {
   align-self: flex-start !important;
   margin: auto auto 0 0 !important;
 }
+
+/* ========================================================================
+   2026-12-19 — v18 tape removal + unified role/type scale
+   ======================================================================== */
+/* Remove decorative tape from every content card. Hero/profile tape is kept. */
+.project-card .project-visual::before,
+#work .project-card .project-visual::before,
+#creative .project-card .project-visual::before,
+#activities .project-card .project-visual::before,
+#activity-grid .project-card .project-visual::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* Role and type use one larger scale in cards and overlay. */
+.project-body .project-role,
+.project-body .project-meta.project-type-row .card-type,
+.project-body .project-meta.project-type-row > span:not(.achievement),
+#lightbox-role,
+#lightbox-meta .card-type,
+#lightbox-meta > span:not(.achievement) {
+  font-family: var(--font-display) !important;
+  font-size: 1.08rem !important;
+  line-height: 1.38 !important;
+}
+@media (min-width: 821px) {
+  .project-body .project-role,
+  .project-body .project-meta.project-type-row .card-type,
+  .project-body .project-meta.project-type-row > span:not(.achievement),
+  #lightbox-role,
+  #lightbox-meta .card-type,
+  #lightbox-meta > span:not(.achievement) {
+    font-size: 1.18rem !important;
+  }
+}
+@media (max-width: 480px) {
+  .project-body .project-role,
+  .project-body .project-meta.project-type-row .card-type,
+  .project-body .project-meta.project-type-row > span:not(.achievement),
+  #lightbox-role,
+  #lightbox-meta .card-type,
+  #lightbox-meta > span:not(.achievement) {
+    font-size: 1rem !important;
+  }
+}
+
+/* Overlay only: give the role clear breathing room before description. */
+#lightbox-role { margin-bottom: 0.8rem !important; }
+#lightbox-desc { margin-top: 0 !important; }
+
+/* Certificate: breathing room between certificate image and credential action. */
+#certifications .cert-card .cert-img { margin-bottom: 1rem !important; }
+#certifications .cert-card .cert-link { margin-top: 0.25rem !important; }

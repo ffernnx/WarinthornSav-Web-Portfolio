@@ -672,3 +672,9 @@ Must be served over HTTP so `fetch()` works — `python3 -m http.server 8080`.
 - Tightened wrapped card-title line-height to match overlay rhythm.
 - Hard-reset transforms/rotation/skew on card media layers so visuals sit flat and aligned inside cards; tape excluded.
 - Left-aligned VIEW CREDENTIAL while retaining LinkedIn/Resume-style pill treatment.
+
+### Entry — 2026-12-19 v18 refinements
+- Removed decorative tape from all content cards while keeping the Hero/Profile tape.
+- Unified Role and Type font sizes and enlarged them across card and overlay breakpoints.
+- Added overlay-only spacing between Role and Description.
+- Added spacing between certificate image and VIEW CREDENTIAL.
