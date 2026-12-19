@@ -4785,3 +4785,168 @@ body.certificate-modal-open {
     padding: 0.46em 0.9em !important;
   }
 }
+
+/* ========================================================================
+   2026-12-19 — Mobile hero/contact readability final pass
+   ======================================================================== */
+
+/* Desktop Contact social CTAs match the Home Resume/Contact button sizing. */
+@media (min-width: 821px) {
+  #contact .social-pills .btn {
+    padding: 0.85em 1.6em !important;
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+  }
+}
+
+/* Phone link uses the exact same visual emphasis and hover behaviour as email. */
+#contact .phone-link {
+  font-weight: 600 !important;
+  color: var(--ink) !important;
+  transition: color var(--dur-fast) var(--ease) !important;
+}
+#contact .phone-link:hover { color: var(--coral) !important; text-decoration: none !important; }
+
+@media (max-width: 820px) {
+  /* More breathing room between fixed nav and the first/profile area. */
+  #hero { padding-top: 125px !important; }
+
+  /* Restore comfortable eye-level reading size for the hero supporting copy. */
+  .hero-tagline {
+    font-size: 1.22rem !important;
+    line-height: 1.5 !important;
+    max-width: 36ch;
+    margin-inline: auto;
+    margin-bottom: 1.6rem !important;
+  }
+
+  /* Resume + Contact: compact side-by-side pair rather than full-width stack. */
+  .hero-ctas {
+    width: auto !important;
+    max-width: none !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.8rem !important;
+  }
+  .hero-ctas .btn {
+    width: auto !important;
+    flex: 0 0 auto !important;
+    min-width: 7.4rem;
+    padding: 0.78em 1.25em !important;
+    font-size: 1rem !important;
+  }
+
+  /* Slightly more separation between Skills cards only; cards remain compact. */
+  #skills .skills-grid,
+  #skills-grid { gap: 1.25rem !important; }
+
+  /* Contact: enlarge both columns and all important readable/clickable text. */
+  #contact .contact-grid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr) !important;
+    gap: 1.25rem !important;
+  }
+  #contact .contact-brand { font-size: 1.65rem !important; }
+  #contact .social-pills { gap: 0.65rem !important; }
+  #contact .social-pills .btn {
+    font-size: 0.9rem !important;
+    padding: 0.62em 1em !important;
+    font-weight: 700 !important;
+  }
+  #contact .col-heading { font-size: 0.82rem !important; }
+  #contact .email-link,
+  #contact .phone-link {
+    font-size: 0.88rem !important;
+    line-height: 1.35 !important;
+    font-weight: 600 !important;
+    gap: 0.5rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  #hero { padding-top: 120px !important; }
+  .hero-tagline {
+    font-size: 1.18rem !important;
+    line-height: 1.48 !important;
+  }
+  .hero-ctas { gap: 0.65rem !important; }
+  .hero-ctas .btn {
+    min-width: 7rem;
+    padding: 0.76em 1.08em !important;
+    font-size: 0.98rem !important;
+  }
+
+  #skills .skills-grid,
+  #skills-grid { gap: 1.15rem !important; }
+
+  #contact .contact-grid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.28fr) !important;
+    gap: 0.9rem !important;
+  }
+  #contact .contact-brand { font-size: 1.55rem !important; }
+  #contact .social-pills .btn {
+    font-size: 0.84rem !important;
+    padding: 0.58em 0.88em !important;
+  }
+  #contact .col-heading { font-size: 0.78rem !important; }
+  #contact .email-link,
+  #contact .phone-link {
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+  }
+}
+
+/* ========================================================================
+   2026-12-19 — Hero spacing, mobile contact alignment, complete photo tape
+   ======================================================================== */
+
+/* Keep the existing tape colours/style, but place the full strip inside the
+   photo area so the parent card no longer clips its upper half. */
+.project-card .project-visual::before {
+  top: 4px !important;
+}
+
+@media (max-width: 820px) {
+  /* A little more breathing room below the fixed navigation. */
+  #hero { padding-top: 135px !important; }
+
+  /* Shift both Contact columns slightly right without changing their 2-col layout. */
+  #contact .contact-grid {
+    padding-left: 0.85rem !important;
+  }
+
+  /* Get in Touch reads at the same size/weight as Email and Tel. */
+  #contact .col-heading {
+    font-size: 0.88rem !important;
+    line-height: 1.35 !important;
+    font-weight: 600 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  #hero { padding-top: 130px !important; }
+  #contact .contact-grid {
+    padding-left: 0.7rem !important;
+  }
+  #contact .col-heading {
+    font-size: 0.82rem !important;
+  }
+}
+
+/* ========================================================================
+   2026-12-19 — v6 mobile spacing/contact + half-overlap tape
+   ======================================================================== */
+.project-card .project-visual::before {
+  top: -9.5px !important; /* 19px tape: half outside / half inside card */
+}
+
+@media (max-width: 820px) {
+  #hero { padding-top: 125px !important; }
+  #contact .contact-grid { padding-left: 1.3rem !important; }
+}
+
+@media (max-width: 480px) {
+  #hero { padding-top: 120px !important; }
+  #contact .contact-grid { padding-left: 1.1rem !important; }
+}

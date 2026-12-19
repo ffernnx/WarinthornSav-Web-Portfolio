@@ -583,3 +583,27 @@ Must be served over HTTP so `fetch()` works — `python3 -m http.server 8080`.
 - Desktop Contact layout remains unchanged.
 - Increased hero role pill font size and padding globally, with proportional mobile sizing.
 - Kept the existing compact mobile Skills treatment unchanged.
+
+### Entry — 2026-12-19 Mobile hero/contact readability final pass
+- Increased mobile hero tagline to a comfortable eye-level reading size.
+- Increased top hero/profile clearance below the fixed navigation on tablet/mobile.
+- Changed mobile Resume + Contact CTAs to a compact side-by-side row, enlarged slightly.
+- Increased spacing between Skills cards on mobile only while retaining compact card internals.
+- Matched phone number weight and coral hover behaviour to Email.
+- Enlarged mobile Contact brand, LinkedIn/Resume, Get in Touch heading, Email and Tel.
+- Matched desktop Contact LinkedIn/Resume button dimensions to Home Resume/Contact CTAs.
+- No .git content included.
+
+### Entry — 2026-12-19 Hero/contact/tape refinement
+- Used the latest NoGit v4 ZIP as the source.
+- Increased mobile/tablet Hero top spacing slightly (135px <=820, 130px <=480).
+- Shifted the two-column mobile Contact content slightly right with left padding.
+- Matched "Get in Touch" font size/weight to Email/Tel at each mobile breakpoint.
+- Fixed project-card masking tape clipping by moving the existing tape strip fully inside the photo area; preserved its existing colors, opacity, rotation and shadow.
+- No .git/.gitkeep added.
+
+### v6 — 2026-12-19
+- Restored mobile Hero top spacing to the previous v4 values: 125px at <=820px and 120px at <=480px.
+- Shifted the two-column mobile Contact content farther right using 1.3rem / 1.1rem left padding.
+- Repositioned project-card tape to top:-9.5px so its 19px height overlaps the card edge 50/50 while retaining the existing tape colors and rotation.
+- No .git or .gitkeep files included.
