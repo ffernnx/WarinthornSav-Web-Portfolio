@@ -607,3 +607,9 @@ Must be served over HTTP so `fetch()` works — `python3 -m http.server 8080`.
 - Shifted the two-column mobile Contact content farther right using 1.3rem / 1.1rem left padding.
 - Repositioned project-card tape to top:-9.5px so its 19px height overlaps the card edge 50/50 while retaining the existing tape colors and rotation.
 - No .git or .gitkeep files included.
+
+### 2026-12-19 — v7 Skills typography and mobile hero spacing
+- Changed Skills item/tag typography to the same body font family and regular weight used by Work Experience organization subtitles.
+- Mobile only: increased spacing between each Skills card title and its item tags while keeping card padding compact.
+- Mobile only: increased Hero/Profile top spacing slightly from v6 (125→129px at <=820px, 120→124px at <=480px).
+- No .git/.gitkeep included.
