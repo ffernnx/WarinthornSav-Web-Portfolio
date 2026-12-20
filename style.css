@@ -5644,3 +5644,49 @@ body.certificate-modal-open {
   min-width: 100% !important;
   overflow: hidden !important;
 }
+
+/* Profile butterfly burst: decorative layer behind the existing polaroid. */
+.portrait-stack { isolation: isolate; }
+.profile-magic-layer { position: absolute; inset: -85px; z-index: -1; pointer-events: none; overflow: visible; }
+.profile-magic-aura { position: absolute; inset: 16% 12%; border-radius: 50%; opacity: 0; transform: scale(.72); background: radial-gradient(ellipse, rgba(245,151,92,.70) 0%, rgba(231,95,170,.52) 30%, rgba(113,113,231,.43) 54%, transparent 75%); filter: blur(24px); transition: opacity .35s ease, transform .55s ease; }
+.profile-magic-active .profile-magic-aura { opacity: 1; transform: scale(1.35); }
+.profile-butterfly-field { position: absolute; inset: 85px; overflow: visible; }
+.profile-butterfly { position: absolute; left: var(--start-x); top: var(--start-y); width: 58px; height: 53px; opacity: 0; transform-origin: center; animation: profileButterflyFly 2.7s cubic-bezier(.17,.65,.35,1) forwards; will-change: transform, opacity; }
+.profile-butterfly svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 3px rgba(30,20,55,.14)); }
+.butterfly-wings { transform-origin: 50% 50%; animation: profileWingFlutter .19s ease-in-out infinite alternate; }
+@keyframes profileWingFlutter { from { transform: scaleX(.38); } to { transform: scaleX(1); } }
+@keyframes profileButterflyFly { 0% { opacity: 1; transform: translate(0,0) rotate(0) scale(calc(var(--scale) * .8)); } 12% { opacity: 1; } 70% { opacity: .95; } 100% { opacity: 0; transform: translate(var(--fly-x),var(--fly-y)) rotate(var(--twist)) scale(var(--scale)); } }
+@media (max-width: 820px) { .profile-magic-layer { inset: -65px; } .profile-butterfly-field { inset: 65px; } .profile-butterfly { width: 43px; height: 40px; } }
+@media (prefers-reduced-motion: reduce) { .profile-butterfly { display: none; } .profile-magic-aura { transition: none; } }
+
+/* 2026-12-20: Warm yellow-only glow behind profile. */
+.profile-magic-aura {
+  background: radial-gradient(ellipse at center, rgba(255,210,48,.76) 0%, rgba(255,226,88,.62) 32%, rgba(255,239,142,.35) 56%, rgba(255,244,175,0) 78%) !important;
+}
+/* Keep category and award side-by-side in mobile project cards. */
+@media (max-width: 820px) {
+  .project-card .project-meta-topline {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: .3rem !important;
+    min-width: 0;
+  }
+  .project-card .project-meta-topline .meta-categories {
+    display: flex !important;
+    flex: 0 1 auto !important;
+    flex-wrap: nowrap !important;
+    min-width: 0;
+    gap: .25rem !important;
+  }
+  .project-card .project-meta-topline .tag-category,
+  .project-card .project-meta-topline .achievement {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    font-size: clamp(.61rem, 2.65vw, .82rem) !important;
+    padding: .38em .65em !important;
+  }
+  .project-card .project-meta-topline > .achievement { margin: 0 !important; }
+}

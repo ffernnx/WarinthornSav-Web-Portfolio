@@ -984,6 +984,63 @@ function initProfilePhoto() {
   );
 }
 
+function initProfileButterflies() {
+  const stack = document.querySelector(".portrait-stack");
+  if (!stack) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const layer = document.createElement("div");
+  layer.className = "profile-magic-layer";
+  layer.setAttribute("aria-hidden", "true");
+  layer.innerHTML = '<div class="profile-magic-aura"></div><div class="profile-butterfly-field"></div>';
+  stack.prepend(layer);
+  const field = layer.querySelector(".profile-butterfly-field");
+  const colors = ["#F7B9D3", "#C9B8F5", "#A9DFF2", "#FFE2A8", "#F8C7AE", "#C8E8BC", "#D9C4F4", "#B7E5DC", "#F6C5E6"];
+  let active = false;
+  function release() {
+    if (reduced.matches) return;
+    // Spawn immediately around all four edges of the portrait frame.
+    const count = 20;
+    for (let i = 0; i < count; i++) {
+      const butterfly = document.createElement("span");
+      butterfly.className = "profile-butterfly";
+      const color = colors[i % colors.length];
+      const side = i % 4;
+      const t = .08 + Math.random() * .84;
+      const x = side === 0 ? t * 100 : side === 1 ? 100 : side === 2 ? t * 100 : 0;
+      const y = side === 0 ? 0 : side === 1 ? t * 100 : side === 2 ? 100 : t * 100;
+      const angle = [ -Math.PI / 2, 0, Math.PI / 2, Math.PI ][side] + (Math.random() - .5) * 1.05;
+      const distance = 115 + Math.random() * 125;
+      butterfly.style.setProperty("--start-x", `${x}%`);
+      butterfly.style.setProperty("--start-y", `${y}%`);
+      butterfly.style.setProperty("--fly-x", `${Math.cos(angle) * distance}px`);
+      butterfly.style.setProperty("--fly-y", `${Math.sin(angle) * distance}px`);
+      butterfly.style.setProperty("--twist", `${-55 + Math.random() * 110}deg`);
+      butterfly.style.setProperty("--scale", `${.85 + Math.random() * .5}`);
+      butterfly.innerHTML = `<svg viewBox="0 0 64 58" aria-hidden="true"><g class="butterfly-wings" fill="${color}" stroke="rgba(91,76,110,.36)" stroke-width="1.3"><path d="M31 28 C18 -1 -5 0 4 21 C9 32 23 34 31 30Z"/><path d="M33 28 C46 -1 69 0 60 21 C55 32 41 34 33 30Z"/><path d="M31 31 C13 26 7 41 19 51 C27 57 32 43 32 33Z"/><path d="M33 31 C51 26 57 41 45 51 C37 57 32 43 32 33Z"/></g><path d="M32 25 L32 43" stroke="#51405a" stroke-width="3" stroke-linecap="round"/><path d="M31 27 Q23 17 22 18 M33 27 Q41 17 42 18" fill="none" stroke="#51405a" stroke-width="1.5"/></svg>`;
+      field.appendChild(butterfly);
+      butterfly.addEventListener("animationend", () => butterfly.remove(), { once: true });
+    }
+  }
+  function start() {
+    if (active) return;
+    active = true;
+    stack.classList.add("profile-magic-active");
+    release();
+  }
+  function stop() {
+    active = false;
+    stack.classList.remove("profile-magic-active");
+  }
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    stack.addEventListener("pointerenter", start);
+    stack.addEventListener("pointerleave", stop);
+  } else {
+    stack.addEventListener("pointerdown", start, { passive: true });
+    window.addEventListener("pointerup", stop, { passive: true });
+    window.addEventListener("pointercancel", stop, { passive: true });
+  }
+}
+
 function initPolaroidTilt() {
   const card = document.getElementById("polaroid-3d");
   const area = card?.closest(".hero-portrait");
@@ -1503,6 +1560,7 @@ function renderApp(app, data) {
   initBrushTrail();
   initProjectTilt();
   initProfilePhoto();
+  initProfileButterflies();
   initPolaroidTilt();
   initLightbox();
   initScrollTop();
