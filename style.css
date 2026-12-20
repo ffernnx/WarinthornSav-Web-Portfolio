@@ -5809,3 +5809,35 @@ body.certificate-modal-open {
 @media (min-width: 821px) {
   #skills .skill-card .skill-corner-icon { right: 20px !important; }
 }
+
+
+/* 2026-12-20: Align certificate card contents across breakpoints. */
+#certifications .cert-list { align-items: stretch !important; }
+#certifications .cert-card { height: 100% !important; box-sizing: border-box; min-width: 0; }
+#certifications .cert-card h3 { min-height: 2.4em; line-height: 1.2 !important; }
+#certifications .cert-card .cert-issuer { min-height: 2.76em; }
+#certifications .cert-card .cert-img {
+  display: block; width: 100% !important; height: auto !important;
+  aspect-ratio: 4 / 3; object-fit: contain; object-position: center;
+  flex: 0 0 auto; max-height: none !important;
+}
+#certifications .cert-card .cert-link { margin-top: auto !important; }
+@media (max-width: 699px) {
+  #certifications .cert-list { grid-auto-rows: 1fr !important; align-items: stretch !important; }
+  #certifications .cert-card { align-self: stretch !important; }
+}
+
+/* 2026-12-20: Skills tags inherit their own card's pastel color on hover. */
+#skills .skill-card li:hover,
+#skills .skill-card li:focus-visible,
+#skills .skill-card:hover li:hover {
+  background-color: var(--cat-color, var(--butter)) !important;
+  border-color: var(--cat-color, var(--butter)) !important;
+  color: #242424 !important;
+}
+
+/* Skills cards: match the offset shadow to each card's pastel outline. */
+#skills .skill-card:hover,
+#skills .skill-card:focus-within {
+  box-shadow: 5px 7px 0 color-mix(in srgb, var(--cat-color, var(--powder)) 58%, transparent) !important;
+}
