@@ -5690,3 +5690,18 @@ body.certificate-modal-open {
   }
   .project-card .project-meta-topline > .achievement { margin: 0 !important; }
 }
+
+/* Mobile profile: keep the yellow aura behind the portrait and visible on tap. */
+@media (max-width: 820px) {
+  #hero .portrait-stack { isolation: isolate !important; }
+  #hero .portrait-stack .profile-magic-layer {
+    z-index: 0 !important;
+    inset: -72px !important;
+  }
+  #hero .portrait-stack .polaroid-3d { z-index: 1 !important; }
+  #hero .profile-magic-aura {
+    inset: 12% 9% !important;
+    filter: blur(20px) !important;
+  }
+  #hero .profile-magic-active .profile-magic-aura { opacity: 1 !important; transform: scale(1.35) !important; }
+}

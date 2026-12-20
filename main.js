@@ -996,6 +996,7 @@ function initProfileButterflies() {
   const field = layer.querySelector(".profile-butterfly-field");
   const colors = ["#F7B9D3", "#C9B8F5", "#A9DFF2", "#FFE2A8", "#F8C7AE", "#C8E8BC", "#D9C4F4", "#B7E5DC", "#F6C5E6"];
   let active = false;
+  let mobileAuraTimer;
   function release() {
     if (reduced.matches) return;
     // Spawn immediately around all four edges of the portrait frame.
@@ -1024,6 +1025,7 @@ function initProfileButterflies() {
   function start() {
     if (active) return;
     active = true;
+    clearTimeout(mobileAuraTimer);
     stack.classList.add("profile-magic-active");
     release();
   }
@@ -1036,8 +1038,13 @@ function initProfileButterflies() {
     stack.addEventListener("pointerleave", stop);
   } else {
     stack.addEventListener("pointerdown", start, { passive: true });
-    window.addEventListener("pointerup", stop, { passive: true });
-    window.addEventListener("pointercancel", stop, { passive: true });
+    // Keep the yellow aura visible after a quick tap instead of hiding it on finger release.
+    const finishTouch = () => {
+      clearTimeout(mobileAuraTimer);
+      mobileAuraTimer = setTimeout(stop, 1600);
+    };
+    window.addEventListener("pointerup", finishTouch, { passive: true });
+    window.addEventListener("pointercancel", finishTouch, { passive: true });
   }
 }
 
