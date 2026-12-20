@@ -518,7 +518,7 @@ const skillApplicationIcons = {
 function skillItemMarkup(item) {
   const imagePath = skillApplicationIcons[item];
   if (!imagePath) return `<li>${escapeHtml(item)}</li>`;
-  return `<li class="skill-app-item"><span class="skill-app-icon" aria-hidden="true"><img class="skill-app-logo" src="${imagePath}" alt="" loading="lazy" decoding="async"></span><span class="skill-app-label" data-long="${item.length > 14}">${escapeHtml(item)}</span></li>`;
+  return `<li class="skill-app-item" data-app="${escapeAttr(item)}"><span class="skill-app-icon" aria-hidden="true"><img class="skill-app-logo" src="${imagePath}" alt="" loading="lazy" decoding="async"></span><span class="skill-app-label" data-long="${item.length > 14}">${escapeHtml(item)}</span></li>`;
 }
 
 function skillsMarkup(data) {

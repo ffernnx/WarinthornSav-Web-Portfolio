@@ -6375,3 +6375,28 @@ body.certificate-modal-open {
   background-color: var(--cat-color, var(--butter)) !important;
   border-color: var(--cat-color, var(--butter)) !important;
 }
+
+/* Fine-tune only the artwork size, leaving frames and labels unchanged. */
+#skills .skill-card li.skill-app-item[data-app="Figma"] .skill-app-logo {
+  width: 76% !important; height: 76% !important;
+}
+#skills .skill-card li.skill-app-item[data-app="CSS"] .skill-app-logo,
+#skills .skill-card li.skill-app-item[data-app="JavaScript"] .skill-app-logo {
+  width: 82% !important; height: 82% !important;
+}
+
+/* Match visible logo artwork heights after normalizing transparent image padding. */
+#skills .skill-card li.skill-app-item[data-app="Figma"] .skill-app-logo,
+#skills .skill-card li.skill-app-item[data-app="CSS"] .skill-app-logo,
+#skills .skill-card li.skill-app-item[data-app="JavaScript"] .skill-app-logo {
+  width: 82% !important;
+  height: 82% !important;
+}
+
+/* Slightly enlarge only HTML, CSS and JavaScript logo artwork. */
+#skills .skill-card li.skill-app-item[data-app="HTML"] .skill-app-logo,
+#skills .skill-card li.skill-app-item[data-app="CSS"] .skill-app-logo,
+#skills .skill-card li.skill-app-item[data-app="JavaScript"] .skill-app-logo {
+  width: 94% !important;
+  height: 94% !important;
+}
