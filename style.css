@@ -5712,3 +5712,11 @@ body.certificate-modal-open {
     row-gap: 0.7rem !important;
   }
 }
+
+/* Skills category border colors matched to the current data.json labels. */
+#skills .skill-card[data-cat="UX/UI & Product Design"] { border-top: 4px solid var(--powder); --cat-color: var(--powder); }
+#skills .skill-card[data-cat="Design Tools"] { border-top: 4px solid var(--lavender); --cat-color: var(--lavender); }
+#skills .skill-card[data-cat="Frontend Development"] { border-top: 4px solid var(--sage); --cat-color: var(--sage); }
+#skills .skill-card[data-cat="Creative Tools"] { border-top: 4px solid var(--coral); --cat-color: var(--coral); }
+#skills .skill-card[data-cat="Workflow & Collaboration Tools"] { border-top: 4px solid var(--butter); --cat-color: var(--butter); }
+#skills .skill-card[data-cat="Soft Skills"] { border-top: 4px solid var(--peach); --cat-color: var(--peach); }
