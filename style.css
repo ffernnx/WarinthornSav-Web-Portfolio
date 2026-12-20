@@ -5841,3 +5841,15 @@ body.certificate-modal-open {
 #skills .skill-card:focus-within {
   box-shadow: 5px 7px 0 color-mix(in srgb, var(--cat-color, var(--powder)) 58%, transparent) !important;
 }
+
+/* Role-style hover for Experience notes and Education period pills. */
+#experience .timeline-item .note,
+.about-grid > div:nth-child(2) .timeline-item .note {
+  transition: transform var(--dur-fast) var(--ease);
+  transform-origin: center;
+  cursor: default;
+}
+#experience .timeline-item .note:hover,
+.about-grid > div:nth-child(2) .timeline-item .note:hover {
+  transform: translateY(-3px) rotate(-2deg) scale(1.04);
+}
