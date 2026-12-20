@@ -482,6 +482,18 @@ ${e.certificate ? `
   </section>`;
 }
 
+function skillCornerIcon(category) {
+  const paths = {
+    "UX/UI & Product Design": `<path d="M9 30 5 37l8-3L34 12l-5-5Z"/><path d="m26 10 5 5M10 29l5 5M31 6l3-3 5 5-3 3"/><path d="m5 15 3-2m-1 8-4 1m13-16 1-4"/>`,
+    "Design Tools": `<path d="M20 4C9 4 3 12 3 22c0 10 8 17 17 17 4 0 7-3 7-6 0-3-2-4-2-6 0-2 2-3 5-3h3c5 0 7-3 7-7C40 10 31 4 20 4Z"/><circle cx="12" cy="17" r="2"/><circle cx="19" cy="11" r="2"/><circle cx="29" cy="14" r="2"/><circle cx="12" cy="26" r="2"/>`,
+    "Frontend Development": `<path d="m14 10-11 11 11 11M28 10l11 11-11 11M25 5 17 37"/>`,
+    "Creative Tools": `<path d="m15 3 3.4 12.6L31 19l-12.6 3.4L15 35l-3.4-12.6L-1 19l12.6-3.4Z"/><path d="m33 24 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>`,
+    "Workflow & Collaboration Tools": `<rect x="4" y="11" width="34" height="25" rx="5"/><path d="M13 11V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4M4 21c9 7 25 7 34 0M19 24h5"/>`,
+    "Soft Skills": `<path d="M5 8h32v22H20l-9 8v-8H5Z"/><path d="M12 17h18M12 23h13"/><path d="m30 4 2-3 2 3"/>`
+  };
+  return `<svg viewBox="-3 -3 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">${paths[category] || paths["Creative Tools"]}</svg>`;
+}
+
 function skillsMarkup(data) {
   return `
   <section id="skills" class="skills section-pad">
@@ -493,6 +505,7 @@ function skillsMarkup(data) {
       .map(
         (s) => `
         <article class="skill-card" data-cat="${escapeAttr(s.category)}" data-reveal tabindex="0">
+          <span class="skill-corner-icon" aria-hidden="true">${skillCornerIcon(s.category)}</span>
           <h3>${s.category}</h3>
           <ul>${s.items.map((i) => `<li>${i}</li>`).join("")}</ul>
         </article>`
