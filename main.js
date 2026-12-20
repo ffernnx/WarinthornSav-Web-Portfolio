@@ -494,6 +494,33 @@ function skillCornerIcon(category) {
   return `<svg viewBox="-3 -3 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">${paths[category] || paths["Creative Tools"]}</svg>`;
 }
 
+// Application logos only; non-application skills remain text-only.
+// Iconify SVGs are used for official-looking brand marks with a local letter fallback.
+const skillApplicationIcons = {
+  'Figma': 'assets/skills/figma.webp',
+  'Adobe Photoshop': 'assets/skills/adobe-photoshop.webp',
+  'Adobe Illustrator': 'assets/skills/adobe-illustrator.webp',
+  'IbisPaint X': 'assets/skills/ibispaint-x.webp',
+  'HTML': 'assets/skills/html.webp',
+  'CSS': 'assets/skills/css.webp',
+  'JavaScript': 'assets/skills/javascript.webp',
+  'React': 'assets/skills/react.webp',
+  'Next.js': 'assets/skills/next-js.webp',
+  'Adobe After Effects': 'assets/skills/adobe-after-effects.webp',
+  'Blender': 'assets/skills/blender.webp',
+  'Autodesk Maya': 'assets/skills/autodesk-maya.webp',
+  'Live2D Cubism': 'assets/skills/live2d-cubism.webp',
+  'Mental Canvas': 'assets/skills/mental-canvas.webp',
+  'GitHub': 'assets/skills/github.webp',
+  'VS Code': 'assets/skills/vs-code.webp',
+  'MySQL': 'assets/skills/mysql.webp'
+};
+function skillItemMarkup(item) {
+  const imagePath = skillApplicationIcons[item];
+  if (!imagePath) return `<li>${escapeHtml(item)}</li>`;
+  return `<li class="skill-app-item"><span class="skill-app-icon" aria-hidden="true"><img class="skill-app-logo" src="${imagePath}" alt="" loading="lazy" decoding="async"></span><span class="skill-app-label" data-long="${item.length > 14}">${escapeHtml(item)}</span></li>`;
+}
+
 function skillsMarkup(data) {
   return `
   <section id="skills" class="skills section-pad">
@@ -507,7 +534,7 @@ function skillsMarkup(data) {
         <article class="skill-card" data-cat="${escapeAttr(s.category)}" data-reveal tabindex="0">
           <span class="skill-corner-icon" aria-hidden="true">${skillCornerIcon(s.category)}</span>
           <h3>${s.category}</h3>
-          <ul>${s.items.map((i) => `<li>${i}</li>`).join("")}</ul>
+          <ul>${s.items.map(skillItemMarkup).join("")}</ul>
         </article>`
       )
       .join("")}
@@ -577,7 +604,7 @@ function certificationsMarkup(data) {
       .map(
         (c) => {
           // เช็คว่ามีรูปหรือลิงก์ไหม ถ้ามีให้สร้างโครงสร้างขึ้นมา
-          const imgHTML = c.image ? `<img src="${escapeAttr(c.image)}" alt="${escapeAttr(c.title)}" class="cert-img" loading="lazy">` : "";
+          const imgHTML = c.image ? `<div class="cert-image-frame"><img src="${escapeAttr(c.image)}" alt="${escapeAttr(c.title)}" class="cert-img" loading="lazy"></div>` : "";
           const linkHTML = c.url ? `<a href="${escapeAttr(c.url)}" target="_blank" rel="noopener noreferrer" class="cert-link">VIEW CREDENTIAL</a>` : "";
 
           return `
@@ -1051,10 +1078,10 @@ function initProfileButterflies() {
     stack.addEventListener("pointerleave", stop);
   } else {
     stack.addEventListener("pointerdown", start, { passive: true });
-    // Keep the yellow aura visible after a quick tap instead of hiding it on finger release.
+    // Fade the yellow aura out as the butterflies finish their 2.7-second flight.
     const finishTouch = () => {
       clearTimeout(mobileAuraTimer);
-      mobileAuraTimer = setTimeout(stop, 1600);
+      mobileAuraTimer = setTimeout(stop, 2350);
     };
     window.addEventListener("pointerup", finishTouch, { passive: true });
     window.addEventListener("pointercancel", finishTouch, { passive: true });

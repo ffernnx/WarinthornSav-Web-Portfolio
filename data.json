@@ -309,24 +309,9 @@
   ],
   "skills": [
     {
-      "category": "UX/UI & Product Design",
-      "items": [
-        "User Research",
-        "User Flow",
-        "Information Architecture",
-        "Wireframing",
-        "Low & High-Fidelity Prototyping",
-        "Interaction Design",
-        "Visual Design",
-        "Design Systems",
-        "Responsive Design"
-      ]
-    },
-    {
       "category": "Design Tools",
       "items": [
         "Figma",
-        "FigJam",
         "Adobe Photoshop",
         "Adobe Illustrator",
         "IbisPaint X"
@@ -358,6 +343,20 @@
         "GitHub",
         "VS Code",
         "MySQL"
+      ]
+    },
+    {
+      "category": "UX/UI & Product Design",
+      "items": [
+        "User Research",
+        "User Flow",
+        "Information Architecture",
+        "Wireframing",
+        "Low & High-Fidelity Prototyping",
+        "Interaction Design",
+        "Visual Design",
+        "Design Systems",
+        "Responsive Design"
       ]
     },
     {
