@@ -309,60 +309,51 @@
   ],
   "skills": [
     {
-      "category": "UX/UI Design",
+      "category": "UX/UI & Product Design",
       "items": [
         "User Research",
         "User Flow",
         "Information Architecture",
         "Wireframing",
-        "Interactive Prototyping",
-        "Design Systems",
-        "Responsive Design",
+        "Low & High-Fidelity Prototyping",
         "Interaction Design",
-        "Visual Design"
+        "Visual Design",
+        "Design Systems",
+        "Responsive Design"
       ]
     },
     {
-      "category": "Graphic & Multimedia",
-      "items": [
-        "Graphic Design",
-        "Branding",
-        "Illustration",
-        "Storyboarding",
-        "Motion Graphics",
-        "UI Animation",
-        "2D Asset Creation",
-        "Live2D Character Rigging",
-        "3D Asset Creation"
-      ]
-    },
-    {
-      "category": "Software",
+      "category": "Design Tools",
       "items": [
         "Figma",
         "FigJam",
         "Adobe Photoshop",
         "Adobe Illustrator",
-        "Adobe After Effects",
-        "Blender",
-        "Autodesk Maya",
-        "Live2D Cubism",
-        "Mental Canvas",
-        "Canva",
-        "IbisPaint"
+        "IbisPaint X"
       ]
     },
     {
-      "category": "Development",
+      "category": "Frontend Development",
       "items": [
         "HTML",
         "CSS",
         "JavaScript",
-        "SQL"
+        "React",
+        "Next.js"
       ]
     },
     {
-      "category": "Workflow",
+      "category": "Creative Tools",
+      "items": [
+        "Adobe After Effects",
+        "Blender",
+        "Autodesk Maya",
+        "Live2D Cubism",
+        "Mental Canvas"
+      ]
+    },
+    {
+      "category": "Workflow & Collaboration Tools",
       "items": [
         "GitHub",
         "VS Code",
@@ -374,10 +365,13 @@
       "items": [
         "Cross-functional Collaboration",
         "Communication",
-        "Presentation Skills",
+        "Teamwork",
         "Problem Solving",
+        "Critical Thinking",
         "Adaptability",
-        "Time Management"
+        "Time Management",
+        "Presentation Skills",
+        "Attention to Detail"
       ]
     }
   ],

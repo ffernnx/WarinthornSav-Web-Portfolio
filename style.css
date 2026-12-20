@@ -5705,3 +5705,10 @@ body.certificate-modal-open {
   }
   #hero .profile-magic-active .profile-magic-aura { opacity: 1 !important; transform: scale(1.35) !important; }
 }
+
+/* 2026-12-20: More separation between wrapped Skills tag rows on mobile only. */
+@media (max-width: 820px) {
+  #skills .skill-card ul {
+    row-gap: 0.7rem !important;
+  }
+}
