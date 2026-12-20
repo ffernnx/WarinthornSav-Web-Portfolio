@@ -6286,3 +6286,92 @@ body.certificate-modal-open {
     padding-inline: 4px !important;
   }
 }
+
+/* Application labels: same interactive hover as the regular UX/UI and Soft Skills tags.
+   Only the text plaque animates; the application artwork remains stationary. */
+#skills .skill-card li.skill-app-item:hover,
+#skills .skill-card li.skill-app-item:hover .skill-app-icon,
+#skills .skill-card li.skill-app-item .skill-app-icon:hover {
+  transform: none !important;
+}
+#skills .skill-card li.skill-app-item .skill-app-label {
+  cursor: default;
+  transition: transform .2s ease, background-color .2s ease, border-color .2s ease, color .2s ease !important;
+}
+#skills .skill-card li.skill-app-item .skill-app-label:hover {
+  transform: translateY(-3px) rotate(-2deg) !important;
+  background: var(--cat-color, var(--butter)) !important;
+  background-color: var(--cat-color, var(--butter)) !important;
+  border-color: var(--cat-color, var(--butter)) !important;
+  color: #242424 !important;
+}
+
+/* Creative Tools: slightly tighter application tiles so Mental Canvas can share
+   the row when space allows. Other skill categories are unchanged. */
+#skills .skill-card[data-cat="Creative Tools"] ul:has(> li.skill-app-item) {
+  column-gap: 6px !important;
+  row-gap: 10px !important;
+}
+#skills .skill-card[data-cat="Creative Tools"] li.skill-app-item {
+  gap: 4px !important;
+}
+#skills .skill-card[data-cat="Creative Tools"] li.skill-app-item .skill-app-icon {
+  width: 60px !important;
+  height: 60px !important;
+  flex-basis: 60px !important;
+}
+#skills .skill-card[data-cat="Creative Tools"] li.skill-app-item .skill-app-label {
+  padding-inline: 5px !important;
+}
+@media (max-width: 600px) {
+  #skills .skill-card[data-cat="Creative Tools"] ul:has(> li.skill-app-item) {
+    column-gap: 4px !important;
+    row-gap: 7px !important;
+  }
+  #skills .skill-card[data-cat="Creative Tools"] li.skill-app-item .skill-app-icon {
+    width: 53px !important;
+    height: 53px !important;
+    flex-basis: 53px !important;
+  }
+}
+
+/* Creative Tools only: fit the five application tiles on one row at desktop
+   card widths without shrinking the type or changing other categories. */
+@media (min-width: 601px) {
+  #skills .skill-card[data-cat="Creative Tools"] ul:has(> li.skill-app-item) {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    column-gap: 6px !important;
+    width: 100% !important;
+  }
+  #skills .skill-card[data-cat="Creative Tools"] ul > li.skill-app-item {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    gap: 4px !important;
+  }
+  #skills .skill-card[data-cat="Creative Tools"] li.skill-app-item .skill-app-icon {
+    width: 56px !important;
+    height: 56px !important;
+    flex-basis: 56px !important;
+  }
+  #skills .skill-card[data-cat="Creative Tools"] li.skill-app-item .skill-app-label {
+    padding-inline: 3px !important;
+    white-space: nowrap !important;
+    max-width: none !important;
+  }
+}
+
+/* Match application tiles to the neutral surfaces of regular skill tags. */
+#skills .skill-card li.skill-app-item .skill-app-icon,
+#skills .skill-card li.skill-app-item .skill-app-label {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: var(--line) !important;
+}
+/* Keep the existing category-coloured hover on the text label only. */
+#skills .skill-card li.skill-app-item .skill-app-label:hover {
+  background: var(--cat-color, var(--butter)) !important;
+  background-color: var(--cat-color, var(--butter)) !important;
+  border-color: var(--cat-color, var(--butter)) !important;
+}

@@ -312,8 +312,8 @@
       "category": "Design Tools",
       "items": [
         "Figma",
-        "Adobe Photoshop",
-        "Adobe Illustrator",
+        "Photoshop",
+        "Illustrator",
         "IbisPaint X"
       ]
     },
@@ -330,10 +330,10 @@
     {
       "category": "Creative Tools",
       "items": [
-        "Adobe After Effects",
+        "After Effects",
         "Blender",
         "Autodesk Maya",
-        "Live2D Cubism",
+        "Live2D",
         "Mental Canvas"
       ]
     },
