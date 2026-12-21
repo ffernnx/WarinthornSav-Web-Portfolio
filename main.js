@@ -1077,14 +1077,20 @@ function initProfileButterflies() {
     stack.addEventListener("pointerenter", start);
     stack.addEventListener("pointerleave", stop);
   } else {
-    stack.addEventListener("pointerdown", start, { passive: true });
-    // Fade the yellow aura out as the butterflies finish their 2.7-second flight.
-    const finishTouch = () => {
+    // Each tap is a fresh burst. Do not rely on a global pointerup event:
+    // on touch devices it may not fire (or may be cancelled by scrolling).
+    const burstOnTap = () => {
       clearTimeout(mobileAuraTimer);
+      active = true;
+      // Restart the aura even when a previous tap is still fading.
+      stack.classList.remove("profile-magic-active");
+      void stack.offsetWidth;
+      stack.classList.add("profile-magic-active");
+      release();
+      // Butterfly flight lasts 2.7s; start aura fade near its end.
       mobileAuraTimer = setTimeout(stop, 2350);
     };
-    window.addEventListener("pointerup", finishTouch, { passive: true });
-    window.addEventListener("pointercancel", finishTouch, { passive: true });
+    stack.addEventListener("pointerdown", burstOnTap, { passive: true });
   }
 }
 

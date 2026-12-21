@@ -6400,3 +6400,29 @@ body.certificate-modal-open {
   width: 94% !important;
   height: 94% !important;
 }
+
+/* Mobile-only: compact Creative Tools and Frontend Development application rows.
+   Preserve label typography and artwork scale across the rest of Skills. */
+@media (max-width: 600px) {
+  #skills .skill-card:is([data-cat="Creative Tools"], [data-cat="Frontend Development"]) ul:has(> li.skill-app-item) {
+    column-gap: 3px !important;
+    row-gap: 5px !important;
+    align-content: flex-start !important;
+  }
+  #skills .skill-card:is([data-cat="Creative Tools"], [data-cat="Frontend Development"]) ul > li.skill-app-item {
+    gap: 3px !important;
+    padding: 0 !important;
+  }
+  #skills .skill-card:is([data-cat="Creative Tools"], [data-cat="Frontend Development"]) li.skill-app-item .skill-app-icon {
+    width: 50px !important;
+    height: 50px !important;
+    flex-basis: 50px !important;
+    padding: 6px !important;
+  }
+  #skills .skill-card:is([data-cat="Creative Tools"], [data-cat="Frontend Development"]) li.skill-app-item .skill-app-label {
+    padding-inline: 3px !important;
+    white-space: nowrap !important;
+    max-width: none !important;
+    letter-spacing: -0.01em !important;
+  }
+}
